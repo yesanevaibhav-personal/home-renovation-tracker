@@ -352,4 +352,2865 @@
               type="button"
               class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teak/80 hover:bg-teak backdrop-blur-md text-white border border-white/20 shadow-md text-xs font-bold transition active:scale-95 cursor-pointer"
             >
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span id="uploadHeroBtnText">Upload 3D Photo</span>
+            </button>
+            <button
+              id="resetHeroBtn"
+              type="button"
+              aria-label="Reset photo"
+              class="hidden w-7 h-7 rounded-full bg-teak/80 hover:bg-red-600 backdrop-blur-md text-white border border-white/20 shadow-md text-sm font-bold flex items-center justify-center transition active:scale-95 cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean, Minimal Home Copy & CTAs (Zero Personal Names) -->
+      <div class="lg:col-span-6 lg:order-1 space-y-5">
+        <div class="space-y-3">
+          <h1 id="homeHeading" class="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-teak leading-tight tracking-tight">
+            Home Renovation Expense Tracker
+          </h1>
+          <p id="homeSubtitle" class="text-sm sm:text-base text-teak-muted leading-relaxed">
+            Record daily renovation costs together on mobile, view category-wise insights, and export structured Excel reports anytime.
+          </p>
+        </div>
+
+        <!-- 3 Compact Feature Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="pill1" class="px-3 py-1.5 rounded-full bg-white border border-limestone-border text-xs font-bold text-teak shadow-xs">Live Sync</span>
+          <span id="pill2" class="px-3 py-1.5 rounded-full bg-white border border-limestone-border text-xs font-bold text-teak shadow-xs">Category Charts</span>
+          <span id="pill3" class="px-3 py-1.5 rounded-full bg-white border border-limestone-border text-xs font-bold text-teak shadow-xs">Excel Export</span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button
+            type="button"
+            data-nav="add"
+            class="py-3.5 px-5 rounded-2xl bg-terracotta hover:bg-terracotta-hover active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span id="homeCtaAdd">Add Expense</span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="summary"
+            class="py-3.5 px-5 rounded-2xl bg-white hover:bg-limestone-muted active:scale-[0.98] text-teak font-bold text-sm sm:text-base border border-limestone-border shadow-card flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+            </svg>
+            <span id="homeCtaSummary">View Summary</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: ADD EXPENSE ==================== -->
+  <section id="section-add" class="hidden max-w-2xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <div class="bg-white rounded-3xl border border-limestone-border p-5 sm:p-6 shadow-card view-animate">
+      <h2 id="addPageTitle" class="font-heading text-xl sm:text-2xl font-extrabold text-teak mb-4">Add New Expense</h2>
+
+      <form id="expenseForm" class="space-y-5" novalidate>
+        <!-- Date Picker + Today / Yesterday Quick Chips -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="expenseDate" id="lblDate" class="text-xs font-bold uppercase tracking-wider text-teak-muted">Date</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnDateToday" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-soft text-terracotta hover:bg-terracotta hover:text-white transition cursor-pointer">Today</button>
+              <button type="button" id="btnDateYesterday" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-limestone-muted text-teak-muted hover:bg-teak hover:text-white transition cursor-pointer">Yesterday</button>
+            </div>
+          </div>
+          <input
+            type="date"
+            id="expenseDate"
+            required
+            class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+          />
+        </div>
+
+        <!-- Amount in INR (English 0-9 & Marathi ०-९) -->
+        <div class="bg-limestone-sand rounded-2xl p-4 border border-limestone-border focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/20 transition">
+          <div class="flex items-center justify-between mb-1">
+            <label for="expenseAmount" id="lblAmount" class="text-xs font-bold uppercase tracking-wider text-teak-muted">Amount (INR)</label>
+            <span id="amountPreview" class="text-xs font-extrabold text-terracotta tabular-nums">₹0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-3xl font-extrabold text-terracotta">₹</span>
+            <input
+              type="text"
+              id="expenseAmount"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="0"
+              class="w-full bg-transparent text-3xl sm:text-4xl font-extrabold text-teak placeholder:text-teak-muted/40 focus:outline-none tabular-nums"
+            />
+          </div>
+          <p id="amountHint" class="text-[11px] text-teak-muted mt-1">Supports English (0-9) &amp; Marathi (०-९) digits</p>
+        </div>
+
+        <!-- Category Tappable Chips -->
+        <div>
+          <label id="lblCategory" class="block text-xs font-bold uppercase tracking-wider text-teak-muted mb-2">Category</label>
+          <div id="categoryGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Paid By Tappable Chips -->
+        <div>
+          <label id="lblPaidBy" class="block text-xs font-bold uppercase tracking-wider text-teak-muted mb-2">Paid By</label>
+          <div id="paidByGrid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Remark Input + Bilingual Quick Remark Chips -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="expenseRemark" id="lblRemark" class="text-xs font-bold uppercase tracking-wider text-teak-muted">Remark / Description</label>
+            <span id="remarkReqBadge" class="hidden text-[11px] font-bold text-terracotta">Required for Other</span>
+          </div>
+          <input
+            type="text"
+            id="expenseRemark"
+            maxlength="140"
+            placeholder="e.g., 20 bags cement / २० पोती सिमेंट"
+            class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+          />
+          <div id="quickRemarkChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-0.5"></div>
+        </div>
+
+        <!-- Inline Validation Error -->
+        <p id="formError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="saveExpenseBtn"
+          class="w-full py-4 rounded-2xl bg-terracotta hover:bg-terracotta-hover active:scale-[0.98] text-white font-bold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <span id="saveBtnText">Save Expense</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Recent Entries (Last 3 with Quick Edit/Delete) -->
+    <div class="bg-white rounded-3xl border border-limestone-border p-5 shadow-card space-y-3 view-animate">
+      <div class="flex items-center justify-between">
+        <h3 id="recentHeading" class="text-sm font-extrabold text-teak">Recent Entries</h3>
+        <button type="button" data-nav="ledger" id="recentViewAllBtn" class="text-xs font-bold text-terracotta hover:underline cursor-pointer">View All</button>
+      </div>
+      <div id="recentList" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: SUMMARY & ANALYTICS ==================== -->
+  <section id="section-summary" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <!-- Period Filter Tabs -->
+    <div class="bg-white rounded-2xl border border-limestone-border p-3 shadow-card view-animate">
+      <div class="grid grid-cols-3 gap-1 bg-limestone-muted p-1 rounded-xl max-w-md mx-auto">
+        <button type="button" data-period="week" class="period-btn py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer">This Week</button>
+        <button type="button" data-period="month" class="period-btn py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer">This Month</button>
+        <button type="button" data-period="all" class="period-btn py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer">All Time</button>
+      </div>
+    </div>
+
+    <!-- Grand Total KPI Card -->
+    <div class="rounded-3xl bg-teak text-white p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 view-animate">
+      <div>
+        <p id="summaryHeroPeriod" class="text-xs font-bold uppercase tracking-wider text-amber-200">This Month</p>
+        <p id="summaryHeroTotal" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">₹0</p>
+      </div>
+      <div class="self-start sm:self-center px-3.5 py-2 rounded-2xl bg-white/10 text-xs font-bold">
+        <span id="summaryHeroCount">0 entries</span>
+      </div>
+    </div>
+
+    <!-- Paid By Breakdown + Category Chart & Phase 2 Excel Export -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 view-animate">
+      <!-- Category Doughnut Chart Card -->
+      <div class="bg-white rounded-3xl border border-limestone-border p-5 shadow-card">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="lblCategoryBreakdown" class="font-heading text-lg font-extrabold text-teak">Category Breakdown</h2>
+          <span id="lblShareByType" class="text-xs font-bold text-teak-muted">Share</span>
+        </div>
+
+        <div id="chartContainer" class="relative h-56 flex items-center justify-center">
+          <canvas id="categoryChart"></canvas>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span id="chartCenterLabel" class="text-[11px] font-bold text-teak-muted uppercase">Total</span>
+            <span id="chartCenterTotal" class="text-base font-extrabold text-teak tabular-nums">₹0</span>
+          </div>
+        </div>
+
+        <div id="chartEmpty" class="hidden py-12 text-center">
+          <p id="chartEmptyText" class="text-sm font-semibold text-teak-muted">No expenses in this period</p>
+        </div>
+
+        <div id="categoryLegend" class="mt-4 pt-4 border-t border-limestone-border space-y-2.5"></div>
+      </div>
+
+      <!-- Paid By Breakdown + Phase 2 Excel Export -->
+      <div class="bg-white rounded-3xl border border-limestone-border p-5 shadow-card flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 id="lblPaidByBreakdown" class="font-heading text-lg font-extrabold text-teak">Paid By Breakdown</h2>
+            <span id="lblPayerShare" class="text-xs font-bold text-teak-muted">Contribution</span>
+          </div>
+          <div id="paidByBreakdownList" class="space-y-4"></div>
+        </div>
+
+        <!-- Phase 2: Weekly, Monthly & All-Time Excel (.xlsx) Export Card -->
+        <div id="excelExportPanel" class="rounded-2xl bg-limestone-sand p-4 border border-limestone-border space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="exportTitle" class="text-sm font-extrabold text-teak truncate">Export to Excel (.xlsx)</p>
+              <p id="exportSub" class="text-xs text-teak-muted truncate">2 sheets: Detailed Ledger + Summary</p>
+            </div>
+          </div>
+
+          <!-- Export Scope Selector -->
+          <div class="grid grid-cols-3 gap-1 bg-limestone-muted p-1 rounded-xl">
+            <button type="button" data-export-scope="week" class="export-scope-btn py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer">Weekly</button>
+            <button type="button" data-export-scope="month" class="export-scope-btn py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer">Monthly</button>
+            <button type="button" data-export-scope="all" class="export-scope-btn py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer">All Time</button>
+          </div>
+
+          <!-- Dynamic Period Dropdown -->
+          <div id="exportPeriodWrap">
+            <select id="exportPeriodSelect" class="w-full h-10 px-3 rounded-xl bg-white border border-limestone-border text-xs font-bold text-teak focus:outline-none focus:ring-2 focus:ring-sage/30"></select>
+          </div>
+
+          <!-- Live Preview + Download Button -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5">
+            <span id="exportPreviewText" class="text-xs font-bold text-teak-muted tabular-nums">0 entries • ₹0</span>
+            <button type="button" id="downloadExcelBtn" class="py-2.5 px-4 rounded-xl bg-sage hover:bg-sage/90 active:scale-[0.98] text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition shrink-0 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              <span id="downloadExcelBtnText">Download Excel (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: LEDGER / HISTORY ==================== -->
+  <section id="section-ledger" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-4">
+    <!-- Controls Card -->
+    <div class="bg-white rounded-3xl border border-limestone-border p-4 sm:p-5 shadow-card space-y-3.5 view-animate">
+      <!-- Row 1: Grouping Pills + Export Shortcut -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="grid grid-cols-3 gap-1 bg-limestone-muted p-1 rounded-xl sm:w-80">
+          <button type="button" data-group="month" class="group-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">Month-Wise</button>
+          <button type="button" data-group="week" class="group-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">Week-Wise</button>
+          <button type="button" data-group="all" class="group-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">All Entries</button>
+        </div>
+
+        <button type="button" id="ledgerExportShortcutBtn" class="px-3.5 py-2 rounded-xl bg-sage-soft text-sage hover:bg-sage hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span id="ledgerExportShortcutText">Export Excel</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Search Box + Sort Dropdown -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-teak-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="ledgerSearch"
+            placeholder="Search remarks, category, payer..."
+            class="w-full h-10 pl-9 pr-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs sm:text-sm text-teak focus:outline-none focus:ring-2 focus:ring-terracotta/25"
+          />
+        </div>
+        <select id="ledgerSort" class="h-10 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs font-bold text-teak focus:outline-none"></select>
+      </div>
+
+      <!-- Row 3: Category Filter + Paid By Filter + Clear -->
+      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+        <select id="ledgerFilterCat" class="h-10 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs font-bold text-teak focus:outline-none sm:w-44"></select>
+        <select id="ledgerFilterPaid" class="h-10 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs font-bold text-teak focus:outline-none sm:w-44"></select>
+        <button type="button" id="clearFiltersBtn" class="hidden col-span-2 sm:col-span-1 px-3 py-2 rounded-xl bg-terracotta-soft text-terracotta text-xs font-bold hover:bg-terracotta hover:text-white transition cursor-pointer">
+          Clear Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtered Totals Bar -->
+    <div class="flex items-center justify-between px-2 text-xs font-bold text-teak-muted">
+      <span id="ledgerCountText">0 entries</span>
+      <span><span id="ledgerTotalPrefix">Total:</span> <strong id="ledgerTotalVal" class="text-teak tabular-nums">₹0</strong></span>
+    </div>
+
+    <!-- Expense List Container -->
+    <div id="ledgerList" class="space-y-4"></div>
+  </section>
+
+  <!-- ==================== SECTION 5: SITE LOG (VISITS & MILESTONES) ==================== -->
+  <section id="section-sitelog" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <!-- Top Half: Entry Form Card -->
+    <div class="bg-white rounded-3xl border border-limestone-border p-5 sm:p-6 shadow-card view-animate">
+      <div class="mb-4">
+        <h2 id="siteLogPageTitle" class="font-heading text-xl sm:text-2xl font-extrabold text-teak">Site Visits &amp; Milestones</h2>
+        <p id="siteLogPageSub" class="text-xs sm:text-sm text-teak-muted mt-0.5">Record engineer visits, site inspections, and key construction milestones date-wise.</p>
+      </div>
+
+      <form id="siteLogForm" class="space-y-4" novalidate>
+        <!-- Date + Auto-Derived Month Preview + Today / Yesterday -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <label for="siteLogDate" id="lblSiteLogDate" class="text-xs font-bold uppercase tracking-wider text-teak-muted">Date</label>
+              <span id="siteLogMonthPreview" class="px-2 py-0.5 rounded-full bg-sage-soft text-sage text-[11px] font-bold">Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnSiteLogToday" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-soft text-terracotta hover:bg-terracotta hover:text-white transition cursor-pointer">Today</button>
+              <button type="button" id="btnSiteLogYesterday" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-limestone-muted text-teak-muted hover:bg-teak hover:text-white transition cursor-pointer">Yesterday</button>
+            </div>
+          </div>
+          <input
+            type="date"
+            id="siteLogDate"
+            required
+            class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+          />
+        </div>
+
+        <!-- Event + Quick-Fill Milestone Chips -->
+        <div>
+          <label for="siteLogEvent" id="lblSiteLogEvent" class="block text-xs font-bold uppercase tracking-wider text-teak-muted mb-1.5">Event / Visit</label>
+          <input
+            type="text"
+            id="siteLogEvent"
+            maxlength="120"
+            required
+            placeholder="e.g., Engineer Sagar visited / Slab casting"
+            class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+          />
+          <div id="siteLogQuickChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5"></div>
+        </div>
+
+        <!-- Purpose & Remarks Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="siteLogPurpose" id="lblSiteLogPurpose" class="block text-xs font-bold uppercase tracking-wider text-teak-muted mb-1.5">Purpose</label>
+            <input
+              type="text"
+              id="siteLogPurpose"
+              maxlength="140"
+              required
+              placeholder="e.g., During foundation check"
+              class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+            />
+          </div>
+          <div>
+            <label for="siteLogRemarks" id="lblSiteLogRemarks" class="block text-xs font-bold uppercase tracking-wider text-teak-muted mb-1.5">Remarks (Optional)</label>
+            <input
+              type="text"
+              id="siteLogRemarks"
+              maxlength="180"
+              placeholder="e.g., Checked steel bars & concrete mix"
+              class="w-full h-12 px-3.5 rounded-xl bg-limestone-sand border border-limestone-border text-teak text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <!-- Inline Validation Error -->
+        <p id="siteLogFormError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="saveSiteLogBtn"
+          class="w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-hover active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <span id="saveSiteLogBtnText">Add to Site Log</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Bottom Half: Milestone & Visit Table Card -->
+    <div class="bg-white rounded-3xl border border-limestone-border shadow-card overflow-hidden view-animate">
+      <!-- Table Controls Header -->
+      <div class="p-4 sm:p-5 border-b border-limestone-border space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="siteLogTableHeading" class="font-heading text-base sm:text-lg font-extrabold text-teak">Site Log Records</h3>
+          <span id="siteLogCountBadge" class="px-2.5 py-1 rounded-full bg-limestone-muted text-xs font-bold text-teak-muted">0 entries</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-teak-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              id="siteLogSearch"
+              placeholder="Search event, purpose, remarks, month..."
+              class="w-full h-10 pl-9 pr-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs sm:text-sm text-teak focus:outline-none focus:ring-2 focus:ring-terracotta/25"
+            />
+          </div>
+          <select id="siteLogSort" class="h-10 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-xs font-bold text-teak focus:outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Responsive Horizontal-Scroll Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-limestone-sand border-b border-limestone-border text-[11px] font-extrabold uppercase tracking-wider text-teak-muted">
+              <th id="thSiteSr" class="py-3 px-3.5 w-14">Sr. No.</th>
+              <th id="thSiteMonth" class="py-3 px-3.5 w-28">Month</th>
+              <th id="thSiteDate" class="py-3 px-3.5 w-28">Date</th>
+              <th id="thSiteEvent" class="py-3 px-3.5">Event</th>
+              <th id="thSitePurpose" class="py-3 px-3.5">Purpose</th>
+              <th id="thSiteRemarks" class="py-3 px-3.5">Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="siteLogTableBody" class="divide-y divide-limestone-border text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <!-- Friendly Empty State -->
+      <div id="siteLogEmpty" class="hidden py-10 px-4 text-center">
+        <p id="siteLogEmptyText" class="text-sm font-semibold text-teak-muted">No engineer visits or milestones logged yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOBILE FIXED BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-limestone-border px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button type="button" data-nav="home" class="mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5" />
+        </svg>
+        <span class="nav-label text-[10px] font-bold mt-1 leading-none whitespace-nowrap">Home</span>
+      </button>
+
+      <button type="button" data-nav="add" class="mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span class="nav-label text-[10px] font-bold mt-1 leading-none whitespace-nowrap">Add</span>
+      </button>
+
+      <button type="button" data-nav="summary" class="mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+        </svg>
+        <span class="nav-label text-[10px] font-bold mt-1 leading-none whitespace-nowrap">Stats</span>
+      </button>
+
+      <button type="button" data-nav="ledger" class="mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <span class="nav-label text-[10px] font-bold mt-1 leading-none whitespace-nowrap">Ledger</span>
+      </button>
+
+      <button type="button" data-nav="sitelog" class="mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="nav-label text-[10px] font-bold mt-1 leading-none whitespace-nowrap">Site Log</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== DIAGNOSTIC STATUS MODAL ==================== -->
+  <div id="diagModal" class="hidden fixed inset-0 z-50 bg-teak/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-limestone-border max-w-sm w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="diagTitle" class="font-heading text-lg font-extrabold text-teak">Cloud Sync Status</h3>
+        <button id="closeDiagBtn" type="button" class="w-8 h-8 rounded-full bg-limestone-muted flex items-center justify-center text-teak cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="rounded-2xl bg-limestone-sand border border-limestone-border p-3.5 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-teak-muted">Status:</span>
+          <span id="diagStatusBadge" class="font-extrabold text-teak">Connecting...</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-teak-muted">Project ID:</span>
+          <span class="font-mono font-semibold text-teak">home-renovation-tracker-29a9a</span>
+        </div>
+        <div class="pt-1 border-t border-limestone-border">
+          <span class="block font-bold text-teak-muted mb-1">Details:</span>
+          <p id="diagDetailText" class="font-mono text-[11px] text-teak break-words leading-relaxed">Initializing Firebase...</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="retrySyncBtn" type="button" class="py-2.5 rounded-xl bg-terracotta text-white text-xs font-bold cursor-pointer">Retry Sync</button>
+        <button id="okDiagBtn" type="button" class="py-2.5 rounded-xl bg-limestone-muted text-teak text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT EXPENSE MODAL ==================== -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-teak/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-limestone-border w-full max-w-md p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="editModalTitle" class="font-heading text-xl font-extrabold text-teak">Edit Expense</h3>
+        <button id="closeEditModalBtn" type="button" class="w-8 h-8 rounded-full bg-limestone-muted flex items-center justify-center text-teak cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editForm" class="space-y-3.5" novalidate>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="editLblDate" class="block text-xs font-bold uppercase text-teak-muted mb-1">Date</label>
+            <input type="date" id="editDate" required class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm font-semibold text-teak" />
+          </div>
+          <div>
+            <label id="editLblAmount" class="block text-xs font-bold uppercase text-teak-muted mb-1">Amount (₹)</label>
+            <input type="text" id="editAmount" inputmode="decimal" required class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-base font-extrabold text-teak tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="editLblCat" class="block text-xs font-bold uppercase text-teak-muted mb-1">Category</label>
+            <select id="editCategory" class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm font-semibold text-teak"></select>
+          </div>
+          <div>
+            <label id="editLblPaidBy" class="block text-xs font-bold uppercase text-teak-muted mb-1">Paid By</label>
+            <select id="editPaidBy" class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm font-semibold text-teak"></select>
+          </div>
+        </div>
+
+        <div>
+          <label id="editLblRemark" class="block text-xs font-bold uppercase text-teak-muted mb-1">Remark</label>
+          <input type="text" id="editRemark" maxlength="140" class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm text-teak" />
+        </div>
+
+        <p id="editFormError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="cancelEditModalBtn" class="py-3 rounded-xl bg-limestone-muted text-sm font-bold text-teak cursor-pointer">Cancel</button>
+          <button type="submit" id="confirmEditBtn" class="py-3 rounded-xl bg-terracotta text-sm font-bold text-white shadow-md cursor-pointer">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-teak/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-limestone-border max-w-sm w-full p-5 shadow-2xl">
+      <h3 id="delModalTitle" class="font-heading text-xl font-extrabold text-teak">Delete Expense?</h3>
+      <p id="delModalDesc" class="text-sm text-teak-muted mt-1.5"></p>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button type="button" id="cancelDelBtn" class="py-2.5 rounded-xl bg-limestone-muted text-sm font-bold text-teak cursor-pointer">Cancel</button>
+        <button type="button" id="confirmDelBtn" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-sm font-bold text-white cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT SITE LOG MODAL ==================== -->
+  <div id="editSiteLogModal" class="hidden fixed inset-0 z-50 bg-teak/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-limestone-border w-full max-w-md p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="editSiteLogTitle" class="font-heading text-xl font-extrabold text-teak">Edit Site Log Entry</h3>
+        <button id="closeEditSiteLogBtn" type="button" class="w-8 h-8 rounded-full bg-limestone-muted flex items-center justify-center text-teak cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editSiteLogForm" class="space-y-3.5" novalidate>
+        <div>
+          <label id="editSiteLblDate" class="block text-xs font-bold uppercase text-teak-muted mb-1">Date</label>
+          <input type="date" id="editSiteDate" required class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm font-semibold text-teak" />
+        </div>
+        <div>
+          <label id="editSiteLblEvent" class="block text-xs font-bold uppercase text-teak-muted mb-1">Event / Visit</label>
+          <input type="text" id="editSiteEvent" maxlength="120" required class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm font-semibold text-teak" />
+        </div>
+        <div>
+          <label id="editSiteLblPurpose" class="block text-xs font-bold uppercase text-teak-muted mb-1">Purpose</label>
+          <input type="text" id="editSitePurpose" maxlength="140" required class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm text-teak" />
+        </div>
+        <div>
+          <label id="editSiteLblRemarks" class="block text-xs font-bold uppercase text-teak-muted mb-1">Remarks</label>
+          <input type="text" id="editSiteRemarks" maxlength="180" class="w-full h-11 px-3 rounded-xl bg-limestone-sand border border-limestone-border text-sm text-teak" />
+        </div>
+
+        <p id="editSiteFormError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="cancelEditSiteLogBtn" class="py-3 rounded-xl bg-limestone-muted text-sm font-bold text-teak cursor-pointer">Cancel</button>
+          <button type="submit" id="confirmEditSiteLogBtn" class="py-3 rounded-xl bg-terracotta text-sm font-bold text-white shadow-md cursor-pointer">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE SITE LOG MODAL ==================== -->
+  <div id="deleteSiteLogModal" class="hidden fixed inset-0 z-50 bg-teak/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-limestone-border max-w-sm w-full p-5 shadow-2xl">
+      <h3 id="delSiteModalTitle" class="font-heading text-xl font-extrabold text-teak">Delete Site Log Entry?</h3>
+      <p id="delSiteModalDesc" class="text-sm text-teak-muted mt-1.5"></p>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button type="button" id="cancelDelSiteBtn" class="py-2.5 rounded-xl bg-limestone-muted text-sm font-bold text-teak cursor-pointer">Cancel</button>
+        <button type="button" id="confirmDelSiteBtn" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-sm font-bold text-white cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLASSIC APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== LIVE PRODUCTION FIREBASE CONFIG ====================
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBupIuymRWjZIN-FWD-iI5N02ejoiku-8U",
+        authDomain: "home-renovation-tracker-29a9a.firebaseapp.com",
+        projectId: "home-renovation-tracker-29a9a",
+        storageBucket: "home-renovation-tracker-29a9a.firebasestorage.app",
+        messagingSenderId: "515350948677",
+        appId: "1:515350948677:web:f508e14fffe03684c9ac2c"
+      };
+
+      // ==================== CONSTANTS & CANONICAL KEYS ====================
+      var CATEGORIES = ['Contractor', 'Food', 'Hardware', 'Other'];
+      var PAYERS = ['Vaibhav', 'Shailesh', 'Pappa'];
+      var LS_EXPENSES_KEY = 'grihaledger_expenses_v2';
+      var LS_PHOTO_KEY = 'grihaledger_house_photo_v2';
+      var LS_SITELOGS_KEY = 'grihaledger_sitelogs_v1';
+      var CAT_STYLES = {
+        Contractor: { hex: '#C85A32', pill: 'bg-orange-100 text-orange-900' },
+        Food:       { hex: '#D97706', pill: 'bg-amber-100 text-amber-900' },
+        Hardware:   { hex: '#2563EB', pill: 'bg-blue-100 text-blue-900' },
+        Other:      { hex: '#3B6E4C', pill: 'bg-emerald-100 text-emerald-900' }
+      };
+
+      var PAYER_STYLES = {
+        Vaibhav:  { bar: 'bg-terracotta', badge: 'bg-terracotta-soft text-terracotta' },
+        Shailesh: { bar: 'bg-blue-600',   badge: 'bg-blue-50 text-blue-800' },
+        Pappa:    { bar: 'bg-sage',       badge: 'bg-sage-soft text-sage' }
+      };
+
+      function normCategory(val) {
+        var k = String(val || 'Other').toLowerCase().trim();
+        if (k === 'contractor') return 'Contractor';
+        if (k === 'food') return 'Food';
+        if (k === 'hardware') return 'Hardware';
+        return 'Other';
+      }
+
+      function normPayer(val) {
+        var k = String(val || 'Vaibhav').toLowerCase().trim();
+        if (k === 'shailesh') return 'Shailesh';
+        if (k === 'pappa') return 'Pappa';
+        return 'Vaibhav';
+      }
+
+      // ==================== BILINGUAL DICTIONARY (EN / MR) ====================
+      var I18N = {
+        en: {
+          brandTitle: 'GrihaLedger',
+          brandSubtitle: 'Renovation Ledger',
+          syncConnecting: 'Connecting...',
+          syncLive: 'Live Sync',
+          syncOffline: 'Offline Mode',
+          navHome: 'Home',
+          navAdd: 'Add Expense',
+          navSummary: 'Summary',
+          navLedger: 'Ledger',
+          navSiteLog: 'Site Log',
+          mobHome: 'Home',
+          mobAdd: 'Add',
+          mobSummary: 'Stats',
+          mobLedger: 'Ledger',
+          mobSiteLog: 'Site Log',
+          uploadHeroPhoto: 'Upload 3D Photo',
+          toastPhotoSaved: '3D house photo updated!',
+          toastPhotoReset: 'Restored default illustration',
+          homeHeading: 'Home Renovation Expense Tracker',
+          homeSubtitle: 'Record daily renovation costs together on mobile, view category-wise insights, and export structured Excel reports anytime.',
+          pill1: 'Live Sync',
+          pill2: 'Category Charts',
+          pill3: 'Excel Export',
+          homeCtaAdd: 'Add Expense',
+          homeCtaSummary: 'View Summary',
+          addPageTitle: 'Add New Expense',
+          lblDate: 'Date',
+          today: 'Today',
+          yesterday: 'Yesterday',
+          lblAmount: 'Amount (INR)',
+          amountHint: 'Supports English (0-9) & Marathi (०-९) digits',
+          lblCategory: 'Category',
+          lblPaidBy: 'Paid By',
+          lblRemark: 'Remark / Description',
+          remarkReqBadge: 'Required for Other',
+          remarkPlaceholder: 'e.g., 20 bags cement / २० पोती सिमेंट',
+          saveExpense: 'Save Expense',
+          saving: 'Saving...',
+          recentHeading: 'Recent Entries',
+          viewAll: 'View All',
+          noRecent: 'No expenses added yet.',
+          periodWeek: 'This Week',
+          periodMonth: 'This Month',
+          periodAll: 'All Time',
+          lblCategoryBreakdown: 'Category Breakdown',
+          lblShareByType: 'Share',
+          chartCenterLabel: 'Total',
+          chartEmptyText: 'No expenses in this period',
+          lblPaidByBreakdown: 'Paid By Breakdown',
+          lblPayerShare: 'Contribution',
+          exportTitle: 'Export to Excel (.xlsx)',
+          exportSub: '2 sheets: Detailed Ledger + Summary',
+          exportWeekly: 'Weekly',
+          exportMonthly: 'Monthly',
+          exportAll: 'All Time',
+          exportDownloadBtn: 'Download Excel (.xlsx)',
+          exportShortcut: 'Export Excel',
+          thisWeekTag: 'This Week',
+          thisMonthTag: 'This Month',
+          toastExportEmpty: 'No expenses in this period to export.',
+          toastExportSuccess: 'Excel report downloaded!',
+          toastXlsxLoading: 'Excel library is loading. Please try again.',
+          groupMonth: 'Month-Wise',
+          groupWeek: 'Week-Wise',
+          groupAll: 'All Entries',
+          searchPlaceholder: 'Search remarks, category, payer, date...',
+          sortNewest: 'Newest First',
+          sortOldest: 'Oldest First',
+          sortHigh: 'Highest Amount',
+          sortLow: 'Lowest Amount',
+          allCategories: 'All Categories',
+          allPayers: 'All Payers',
+          clearFilters: 'Clear Filters',
+          ledgerTotalPrefix: 'Total:',
+          noMatches: 'No matching expenses found.',
+          noRemark: 'No remark',
+          editModalTitle: 'Edit Expense',
+          cancel: 'Cancel',
+          update: 'Update',
+          delModalTitle: 'Delete Expense?',
+          delConfirm: 'Delete',
+          errDate: 'Please select a valid date.',
+          errAmount: 'Please enter a valid amount greater than ₹0.',
+          errOtherRemark: 'Please enter a remark when category is Other.',
+          toastSaved: 'Expense saved!',
+          toastUpdated: 'Expense updated!',
+          toastDeleted: 'Expense deleted!',
+          toastError: 'Something went wrong. Saved locally.',
+          siteLogPageTitle: 'Site Visits & Milestones',
+          siteLogPageSub: 'Record engineer visits, site inspections, and key construction milestones date-wise.',
+          lblSiteLogEvent: 'Event / Visit',
+          siteLogEventPh: 'e.g., Engineer Sagar visited / Slab casting',
+          lblSiteLogPurpose: 'Purpose',
+          siteLogPurposePh: 'e.g., During foundation check',
+          lblSiteLogRemarks: 'Remarks (Optional)',
+          siteLogRemarksPh: 'e.g., Checked steel bars & concrete mix',
+          saveSiteLogBtn: 'Add to Site Log',
+          siteLogTableHeading: 'Site Log Records',
+          siteLogSearchPh: 'Search event, purpose, remarks, month...',
+          thSiteSr: 'Sr. No.',
+          thSiteMonth: 'Month',
+          thSiteDate: 'Date',
+          thSiteEvent: 'Event',
+          thSitePurpose: 'Purpose',
+          thSiteRemarks: 'Remarks',
+          siteLogEmptyText: 'No engineer visits or milestones logged yet.',
+          editSiteLogTitle: 'Edit Site Log Entry',
+          delSiteModalTitle: 'Delete Site Log Entry?',
+          errSiteEvent: 'Please enter the event or visit name.',
+          errSitePurpose: 'Please enter the purpose of this visit or milestone.',
+          toastSiteSaved: 'Site log entry saved!',
+          toastSiteUpdated: 'Site log entry updated!',
+          toastSiteDeleted: 'Site log entry deleted!',
+          siteLogChips: [
+            'Engineer Visit',
+            'Foundation',
+            'Plinth / Column',
+            'Slab Casting',
+            'Brickwork',
+            'Plastering'
+          ],
+          delSiteDesc: function (ev, dt) { return 'Remove "' + ev + '" (' + dt + ')? This cannot be undone.'; },
+          categories: {
+            Contractor: 'Contractor',
+            Food: 'Food',
+            Hardware: 'Hardware',
+            Other: 'Other'
+          },
+          payers: {
+            Vaibhav: 'Vaibhav',
+            Shailesh: 'Shailesh',
+            Pappa: 'Pappa'
+          },
+          quickChips: [
+            'Cement bags',
+            'Mason labour',
+            'Tea & snacks',
+            'Sand / bricks',
+            'Plumbing / hardware',
+            'Transport'
+          ],
+          countLabel: function (n) { return n + (n === 1 ? ' entry' : ' entries'); },
+          delDesc: function (amt, cat, payer) { return 'Remove ' + amt + ' (' + cat + ', paid by ' + payer + ')? This cannot be undone.'; }
+        },
+        mr: {
+          brandTitle: 'गृहलेजर',
+          brandSubtitle: 'घर नूतनीकरण खाते',
+          syncConnecting: 'जोडत आहे...',
+          syncLive: 'लाइव्ह सिंक',
+          syncOffline: 'ऑफलाइन मोड',
+          navHome: 'मुख्य',
+          navAdd: 'खर्च नोंदवा',
+          navSummary: 'सारांश',
+          navLedger: 'खाते',
+          navSiteLog: 'साइट',
+          mobHome: 'मुख्य',
+          mobAdd: 'नोंद',
+          mobSummary: 'सारांश',
+          mobLedger: 'खाते',
+          mobSiteLog: 'साइट',
+          uploadHeroPhoto: '३D फोटो अपलोड करा',
+          toastPhotoSaved: '३D घराचा फोटो अपडेट झाला!',
+          toastPhotoReset: 'मूळ चित्र पुन्हा लावले',
+          homeHeading: 'घर नूतनीकरण खर्च ट्रॅकर',
+          homeSubtitle: 'दैनंदिन नूतनीकरण खर्च मोबाईलवरून एकत्र नोंदवा, वर्गवारीनुसार विश्लेषण पहा आणि कधीही एक्सेल रिपोर्ट डाउनलोड करा.',
+          pill1: 'लाइव्ह सिंक',
+          pill2: 'खर्च चार्ट',
+          pill3: 'एक्सेल रिपोर्ट',
+          homeCtaAdd: 'खर्च नोंदवा',
+          homeCtaSummary: 'सारांश पहा',
+          addPageTitle: 'नवीन खर्च नोंदवा',
+          lblDate: 'दिनांक',
+          today: 'आज',
+          yesterday: 'काल',
+          lblAmount: 'रक्कम (रुपये)',
+          amountHint: 'इंग्रजी (0-9) व मराठी (०-९) दोन्ही अंक चालतात',
+          lblCategory: 'वर्गवारी',
+          lblPaidBy: 'पैसे कोणी दिले',
+          lblRemark: 'तपशील / शेरा',
+          remarkReqBadge: 'इतरसाठी तपशील आवश्यक',
+          remarkPlaceholder: 'उदा. २० पोती सिमेंट / गवंडी मजुरी',
+          saveExpense: 'खर्च जतन करा',
+          saving: 'जतन होत आहे...',
+          recentHeading: 'अलीकडील नोंदी',
+          viewAll: 'सर्व पहा',
+          noRecent: 'अद्याप कोणताही खर्च नोंदवलेला नाही.',
+          periodWeek: 'हा आठवडा',
+          periodMonth: 'हा महिना',
+          periodAll: 'एकूण सर्व',
+          lblCategoryBreakdown: 'वर्गवारीनुसार खर्च',
+          lblShareByType: 'टक्केवारी',
+          chartCenterLabel: 'एकूण',
+          chartEmptyText: 'या कालावधीत कोणतीही नोंद नाही',
+          lblPaidByBreakdown: 'कोणी किती पैसे दिले',
+          lblPayerShare: 'हिस्सा',
+          exportTitle: 'एक्सेल डाउनलोड (.xlsx)',
+          exportSub: '२ शीट्स: सविस्तर खाते + गोषवारा',
+          exportWeekly: 'साप्ताहिक',
+          exportMonthly: 'मासिक',
+          exportAll: 'एकूण सर्व',
+          exportDownloadBtn: 'एक्सेल डाउनलोड करा',
+          exportShortcut: 'एक्सेल रिपोर्ट',
+          thisWeekTag: 'हा आठवडा',
+          thisMonthTag: 'हा महिना',
+          toastExportEmpty: 'या कालावधीत डाउनलोडसाठी कोणतीही नोंद नाही.',
+          toastExportSuccess: 'एक्सेल रिपोर्ट डाउनलोड झाला!',
+          toastXlsxLoading: 'एक्सेल लायब्ररी लोड होत आहे, कृपया पुन्हा प्रयत्न करा.',
+          groupMonth: 'महिन्यानुसार',
+          groupWeek: 'आठवड्यानुसार',
+          groupAll: 'सर्व नोंदी',
+          searchPlaceholder: 'तपशील, वर्गवारी, नाव किंवा तारीख शोधा...',
+          sortNewest: 'नवीन आधी',
+          sortOldest: 'जुने आधी',
+          sortHigh: 'जास्त रक्कम आधी',
+          sortLow: 'कमी रक्कम आधी',
+          allCategories: 'सर्व वर्गवारी',
+          allPayers: 'सर्व जण',
+          clearFilters: 'फिल्टर काढा',
+          ledgerTotalPrefix: 'एकूण:',
+          noMatches: 'जुळणारी कोणतीही नोंद सापडली नाही.',
+          noRemark: 'तपशील नाही',
+          editModalTitle: 'खर्च दुरुस्त करा',
+          cancel: 'रद्द करा',
+          update: 'अपडेट करा',
+          delModalTitle: 'नोंद हटवायची का?',
+          delConfirm: 'हटवा',
+          errDate: 'कृपया योग्य दिनांक निवडा.',
+          errAmount: 'कृपया ₹0 पेक्षा जास्त रक्कम टाका.',
+          errOtherRemark: 'इतर वर्गवारीसाठी तपशील लिहिणे आवश्यक आहे.',
+          toastSaved: 'खर्च यशस्वीरित्या जतन झाला!',
+          toastUpdated: 'नोंद अपडेट झाली!',
+          toastDeleted: 'नोंद हटवली!',
+          toastError: 'काहीतरी चूक झाली. स्थानिकरीत्या जतन केले.',
+          siteLogPageTitle: 'इंजिनियर भेटी व महत्त्वाचे टप्पे',
+          siteLogPageSub: 'इंजिनियर भेटी, साइट तपासणी आणि बांधकामाचे महत्त्वाचे टप्पे तारखेनुसार नोंदवा.',
+          lblSiteLogEvent: 'घटना / भेट',
+          siteLogEventPh: 'उदा. इंजिनियर सागर भेट / स्लॅब काम',
+          lblSiteLogPurpose: 'उद्देश',
+          siteLogPurposePh: 'उदा. पायाभरणी तपासणीसाठी',
+          lblSiteLogRemarks: 'शेरा / टिपणी (ऐच्छिक)',
+          siteLogRemarksPh: 'उदा. स्टील व सिमेंट मिश्रण तपासले',
+          saveSiteLogBtn: 'नोंद जतन करा',
+          siteLogTableHeading: 'साइट नोंदी तक्ता',
+          siteLogSearchPh: 'घटना, उद्देश, शेरा किंवा महिना शोधा...',
+          thSiteSr: 'अ.क्र.',
+          thSiteMonth: 'महिना',
+          thSiteDate: 'दिनांक',
+          thSiteEvent: 'घटना / भेट',
+          thSitePurpose: 'उद्देश',
+          thSiteRemarks: 'शेरा / टिपणी',
+          siteLogEmptyText: 'अद्याप कोणतीही भेट किंवा टप्पा नोंदवलेला नाही.',
+          editSiteLogTitle: 'साइट नोंद दुरुस्त करा',
+          delSiteModalTitle: 'साइट नोंद हटवायची का?',
+          errSiteEvent: 'कृपया घटना किंवा भेटीचे नाव टाका.',
+          errSitePurpose: 'कृपया या भेटीचा किंवा टप्प्याचा उद्देश लिहा.',
+          toastSiteSaved: 'साइट नोंद जतन झाली!',
+          toastSiteUpdated: 'साइट नोंद अपडेट झाली!',
+          toastSiteDeleted: 'साइट नोंद हटवली!',
+          siteLogChips: [
+            'इंजिनियर भेट',
+            'पायाभरणी (Foundation)',
+            'प्लिंथ / कॉलम',
+            'स्लॅब काम',
+            'विटांचे बांधकाम',
+            'प्लास्टर काम'
+          ],
+          delSiteDesc: function (ev, dt) { return '"' + ev + '" (' + dt + ') ही नोंद कायमची हटवायची का?'; },
+          categories: {
+            Contractor: 'कॉन्ट्रॅक्टर',
+            Food: 'जेवण / खाणे',
+            Hardware: 'हार्डवेअर',
+            Other: 'इतर'
+          },
+          payers: {
+            Vaibhav: 'वैभव',
+            Shailesh: 'शैलेश',
+            Pappa: 'पप्पा'
+          },
+          quickChips: [
+            'सिमेंट पोती',
+            'गवंडी मजुरी',
+            'चहा व नाष्टा',
+            'वाळू / विटा',
+            'प्लंबिंग / हार्डवेअर',
+            'वाहतूक'
+          ],
+          countLabel: function (n) { return n + ' नोंदी'; },
+          delDesc: function (amt, cat, payer) { return amt + ' (' + cat + ', ' + payer + ') ही नोंद कायमची हटवायची का?'; }
+        }
+      };
+
+      // ==================== APPLICATION STATE ====================
+      var state = {
+        lang: 'en',
+        view: 'home',
+        expenses: [],
+        siteLogs: [],
+        heroPhotoDataUrl: null,
+        formCategory: 'Contractor',
+        formPaidBy: 'Vaibhav',
+        summaryPeriod: 'month',
+        exportScope: 'month',
+        exportPeriodKey: '',
+        ledgerGroup: 'month',
+        ledgerSort: 'date_desc',
+        ledgerSearch: '',
+        ledgerFilterCat: 'all',
+        ledgerFilterPaid: 'all',
+        siteLogSearch: '',
+        siteLogSort: 'date_desc',
+        editingId: null,
+        deletingId: null,
+        editingSiteLogId: null,
+        deletingSiteLogId: null,
+        chartInstance: null,
+        syncMode: 'connecting',
+        syncDetail: 'Initializing Firebase...'
+      };
+
+      // Firebase runtime handles
+      var fb = {
+        ready: false,
+        db: null,
+        auth: null,
+        user: null,
+        unsubExpenses: null,
+        unsubPhoto: null,
+        unsubSiteLogs: null
+      };
+
+      // Firebase runtime handles
+      var fb = {
+        ready: false,
+        db: null,
+        auth: null,
+        user: null,
+        unsubExpenses: null,
+        unsubPhoto: null
+      };
+
+      // ==================== UTILITY HELPERS ====================
+      function t(key) {
+        return I18N[state.lang][key];
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function convertMarathiDigits(str) {
+        var map = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
+        return String(str || '').replace(/[०-९]/g, function (d) { return map[d]; });
+      }
+
+      function parseAmountInput(raw) {
+        var cleaned = convertMarathiDigits(raw).replace(/[^0-9.]/g, '');
+        var num = parseFloat(cleaned);
+        return isNaN(num) ? 0 : num;
+      }
+
+      function formatINR(num) {
+        var val = Number(num) || 0;
+        return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      }
+
+      function getOffsetDateISO(offsetDays) {
+        var d = new Date();
+        d.setDate(d.getDate() + (offsetDays || 0));
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function parseLocalDate(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return new Date();
+        var parts = isoStr.split('-');
+        if (parts.length !== 3) return new Date();
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function getMonthKey(date) {
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+      }
+
+      function getWeekStart(date) {
+        var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        var day = d.getDay();
+        var diff = day === 0 ? -6 : 1 - day; // Monday start
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      function getWeekKeyFromDate(date) {
+        var ws = getWeekStart(date);
+        return ws.getFullYear() + '-' + String(ws.getMonth() + 1).padStart(2, '0') + '-' + String(ws.getDate()).padStart(2, '0');
+      }
+
+      function formatDisplayDate(isoStr) {
+        var d = parseLocalDate(isoStr);
+        var locale = state.lang === 'mr' ? 'mr-IN' : 'en-IN';
+        return d.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function formatMonthKeyLabel(mk) {
+        var parts = mk.split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+        var locale = state.lang === 'mr' ? 'mr-IN' : 'en-IN';
+        return d.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      }
+
+      function formatWeekRange(wsDate) {
+        var weDate = new Date(wsDate);
+        weDate.setDate(weDate.getDate() + 6);
+        var locale = state.lang === 'mr' ? 'mr-IN' : 'en-IN';
+        var s = wsDate.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
+        var e = weDate.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
+        return s + ' – ' + e;
+      }
+
+      var toastTimer = null;
+      function showToast(msg, isError) {
+        var toast = document.getElementById('toast');
+        var inner = document.getElementById('toastInner');
+        if (!toast || !inner) return;
+        inner.textContent = msg;
+        inner.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xl whitespace-nowrap ' + (isError ? 'bg-red-600 text-white' : 'bg-teak text-white');
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      // ==================== LOCAL STORAGE CACHE ====================
+      function loadLocalCache() {
+        try {
+          var raw = localStorage.getItem(LS_EXPENSES_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.expenses = parsed;
+          }
+          var photo = localStorage.getItem(LS_PHOTO_KEY);
+          if (photo) state.heroPhotoDataUrl = photo;
+          var rawLogs = localStorage.getItem(LS_SITELOGS_KEY);
+          if (rawLogs) {
+            var parsedLogs = JSON.parse(rawLogs);
+            if (Array.isArray(parsedLogs)) state.siteLogs = parsedLogs;
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveLocalExpenses() {
+        try {
+          localStorage.setItem(LS_EXPENSES_KEY, JSON.stringify(state.expenses));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveLocalSiteLogs() {
+        try {
+          localStorage.setItem(LS_SITELOGS_KEY, JSON.stringify(state.siteLogs));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveLocalExpenses() {
+        try {
+          localStorage.setItem(LS_EXPENSES_KEY, JSON.stringify(state.expenses));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveLocalPhoto(dataUrl) {
+        try {
+          if (dataUrl) localStorage.setItem(LS_PHOTO_KEY, dataUrl);
+          else localStorage.removeItem(LS_PHOTO_KEY);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // ==================== SYNC STATUS UI & DIAGNOSTICS ====================
+      function setSyncStatus(mode, detail) {
+        state.syncMode = mode;
+        if (detail) state.syncDetail = detail;
+
+        var dot = document.getElementById('syncDot');
+        var txt = document.getElementById('syncStatusText');
+        var diagBadge = document.getElementById('diagStatusBadge');
+        var diagDetail = document.getElementById('diagDetailText');
+
+        if (dot && txt) {
+          if (mode === 'live') {
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            txt.textContent = t('syncLive');
+          } else if (mode === 'connecting') {
+            dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+            txt.textContent = t('syncConnecting');
+          } else {
+            dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+            txt.textContent = t('syncOffline');
+          }
+        }
+        if (diagBadge) {
+          diagBadge.textContent = mode === 'live' ? t('syncLive') : (mode === 'connecting' ? t('syncConnecting') : t('syncOffline'));
+        }
+        if (diagDetail) {
+          diagDetail.textContent = state.syncDetail;
+        }
+      }
+
+      // ==================== NAVIGATION ====================
+      function switchView(viewName) {
+        var valid = ['home', 'add', 'summary', 'ledger', 'sitelog'];
+        var target = valid.indexOf(viewName) !== -1 ? viewName : 'home';
+        state.view = target;
+
+        for (var i = 0; i < valid.length; i++) {
+          var v = valid[i];
+          var sec = document.getElementById('section-' + v);
+          if (sec) sec.classList.toggle('hidden', v !== target);
+        }
+
+        var deskBtns = document.querySelectorAll('.desk-nav-btn');
+        for (var j = 0; j < deskBtns.length; j++) {
+          var db = deskBtns[j];
+          var activeD = db.getAttribute('data-nav') === target;
+          db.className = 'desk-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ' +
+            (activeD ? 'bg-white text-terracotta shadow-xs' : 'text-teak-muted hover:text-teak');
+        }
+
+        var mobBtns = document.querySelectorAll('.mob-nav-btn');
+        for (var k = 0; k < mobBtns.length; k++) {
+          var mb = mobBtns[k];
+          var activeM = mb.getAttribute('data-nav') === target;
+          mb.className = 'mob-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition cursor-pointer ' +
+            (activeM ? 'bg-terracotta-soft text-terracotta' : 'text-teak-muted');
+        }
+
+        if (target === 'home') renderHeroMedia();
+        if (target === 'add') renderAddView();
+        if (target === 'summary') renderSummaryView();
+        if (target === 'ledger') renderLedgerView();
+        if (target === 'sitelog') renderSiteLogView();
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      // ==================== LANGUAGE APPLY ====================
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+
+        var langBtns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < langBtns.length; i++) {
+          var lb = langBtns[i];
+          var active = lb.getAttribute('data-lang') === state.lang;
+          lb.className = 'lang-btn px-3 py-1.5 rounded-lg transition cursor-pointer ' +
+            (active ? 'bg-terracotta text-white shadow-xs' : 'text-teak-muted hover:text-teak');
+        }
+
+        document.getElementById('brandTitle').textContent = t('brandTitle');
+        document.getElementById('brandSubtitle').textContent = t('brandSubtitle');
+        setSyncStatus(state.syncMode);
+
+        var deskMap = { home: t('navHome'), add: t('navAdd'), summary: t('navSummary'), ledger: t('navLedger'), sitelog: t('navSiteLog') };
+        var deskBtns = document.querySelectorAll('.desk-nav-btn');
+        for (var d = 0; d < deskBtns.length; d++) {
+          deskBtns[d].textContent = deskMap[deskBtns[d].getAttribute('data-nav')];
+        }
+
+        var mobMap = { home: t('mobHome'), add: t('mobAdd'), summary: t('mobSummary'), ledger: t('mobLedger'), sitelog: t('mobSiteLog') };
+        var mobBtns = document.querySelectorAll('.mob-nav-btn');
+        for (var m = 0; m < mobBtns.length; m++) {
+          var lbl = mobBtns[m].querySelector('.nav-label');
+          if (lbl) lbl.textContent = mobMap[mobBtns[m].getAttribute('data-nav')];
+        }
+
+        // Home
+        document.getElementById('uploadHeroBtnText').textContent = t('uploadHeroPhoto');
+        document.getElementById('homeHeading').textContent = t('homeHeading');
+        document.getElementById('homeSubtitle').textContent = t('homeSubtitle');
+        document.getElementById('pill1').textContent = t('pill1');
+        document.getElementById('pill2').textContent = t('pill2');
+        document.getElementById('pill3').textContent = t('pill3');
+        document.getElementById('homeCtaAdd').textContent = t('homeCtaAdd');
+        document.getElementById('homeCtaSummary').textContent = t('homeCtaSummary');
+
+        // Add Expense
+        document.getElementById('addPageTitle').textContent = t('addPageTitle');
+        document.getElementById('lblDate').textContent = t('lblDate');
+        document.getElementById('btnDateToday').textContent = t('today');
+        document.getElementById('btnDateYesterday').textContent = t('yesterday');
+        document.getElementById('lblAmount').textContent = t('lblAmount');
+        document.getElementById('amountHint').textContent = t('amountHint');
+        document.getElementById('lblCategory').textContent = t('lblCategory');
+        document.getElementById('lblPaidBy').textContent = t('lblPaidBy');
+        document.getElementById('lblRemark').textContent = t('lblRemark');
+        document.getElementById('remarkReqBadge').textContent = t('remarkReqBadge');
+        document.getElementById('expenseRemark').placeholder = t('remarkPlaceholder');
+        document.getElementById('saveBtnText').textContent = t('saveExpense');
+        document.getElementById('recentHeading').textContent = t('recentHeading');
+        document.getElementById('recentViewAllBtn').textContent = t('viewAll');
+
+        // Summary & Export
+        var periodMap = { week: t('periodWeek'), month: t('periodMonth'), all: t('periodAll') };
+        var pBtns = document.querySelectorAll('.period-btn');
+        for (var p = 0; p < pBtns.length; p++) {
+          pBtns[p].textContent = periodMap[pBtns[p].getAttribute('data-period')];
+        }
+        document.getElementById('lblCategoryBreakdown').textContent = t('lblCategoryBreakdown');
+        document.getElementById('lblShareByType').textContent = t('lblShareByType');
+        document.getElementById('chartCenterLabel').textContent = t('chartCenterLabel');
+        document.getElementById('chartEmptyText').textContent = t('chartEmptyText');
+        document.getElementById('lblPaidByBreakdown').textContent = t('lblPaidByBreakdown');
+        document.getElementById('lblPayerShare').textContent = t('lblPayerShare');
+        document.getElementById('exportTitle').textContent = t('exportTitle');
+        document.getElementById('exportSub').textContent = t('exportSub');
+        document.getElementById('downloadExcelBtnText').textContent = t('exportDownloadBtn');
+        var expScopeMap = { week: t('exportWeekly'), month: t('exportMonthly'), all: t('exportAll') };
+        var esBtns = document.querySelectorAll('.export-scope-btn');
+        for (var s = 0; s < esBtns.length; s++) {
+          esBtns[s].textContent = expScopeMap[esBtns[s].getAttribute('data-export-scope')];
+        }
+
+        // Ledger
+        var grpMap = { month: t('groupMonth'), week: t('groupWeek'), all: t('groupAll') };
+        var gBtns = document.querySelectorAll('.group-btn');
+        for (var g = 0; g < gBtns.length; g++) {
+          gBtns[g].textContent = grpMap[gBtns[g].getAttribute('data-group')];
+        }
+        document.getElementById('ledgerExportShortcutText').textContent = t('exportShortcut');
+        document.getElementById('ledgerSearch').placeholder = t('searchPlaceholder');
+        document.getElementById('clearFiltersBtn').textContent = t('clearFilters');
+        document.getElementById('ledgerTotalPrefix').textContent = t('ledgerTotalPrefix');
+
+        var sortSel = document.getElementById('ledgerSort');
+        sortSel.innerHTML =
+          '<option value="date_desc">' + t('sortNewest') + '</option>' +
+          '<option value="date_asc">' + t('sortOldest') + '</option>' +
+          '<option value="amount_desc">' + t('sortHigh') + '</option>' +
+          '<option value="amount_asc">' + t('sortLow') + '</option>';
+        sortSel.value = state.ledgerSort;
+
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+        var catFilterSel = document.getElementById('ledgerFilterCat');
+        catFilterSel.innerHTML = '<option value="all">' + t('allCategories') + '</option>' +
+          CATEGORIES.map(function (c) { return '<option value="' + c + '">' + catLabels[c] + '</option>'; }).join('');
+        catFilterSel.value = state.ledgerFilterCat;
+
+        var paidFilterSel = document.getElementById('ledgerFilterPaid');
+        paidFilterSel.innerHTML = '<option value="all">' + t('allPayers') + '</option>' +
+          PAYERS.map(function (py) { return '<option value="' + py + '">' + payerLabels[py] + '</option>'; }).join('');
+        paidFilterSel.value = state.ledgerFilterPaid;
+
+        // Modals
+        document.getElementById('editModalTitle').textContent = t('editModalTitle');
+        document.getElementById('editLblDate').textContent = t('lblDate');
+        document.getElementById('editLblAmount').textContent = t('lblAmount');
+        document.getElementById('editLblCat').textContent = t('lblCategory');
+        document.getElementById('editLblPaidBy').textContent = t('lblPaidBy');
+        document.getElementById('editLblRemark').textContent = t('lblRemark');
+        document.getElementById('cancelEditModalBtn').textContent = t('cancel');
+        document.getElementById('confirmEditBtn').textContent = t('update');
+        document.getElementById('delModalTitle').textContent = t('delModalTitle');
+        document.getElementById('cancelDelBtn').textContent = t('cancel');
+        document.getElementById('confirmDelBtn').textContent = t('delConfirm');
+
+        // Site Log Section & Modals
+        document.getElementById('siteLogPageTitle').textContent = t('siteLogPageTitle');
+        document.getElementById('siteLogPageSub').textContent = t('siteLogPageSub');
+        document.getElementById('lblSiteLogDate').textContent = t('lblDate');
+        document.getElementById('btnSiteLogToday').textContent = t('today');
+        document.getElementById('btnSiteLogYesterday').textContent = t('yesterday');
+        document.getElementById('lblSiteLogEvent').textContent = t('lblSiteLogEvent');
+        document.getElementById('siteLogEvent').placeholder = t('siteLogEventPh');
+        document.getElementById('lblSiteLogPurpose').textContent = t('lblSiteLogPurpose');
+        document.getElementById('siteLogPurpose').placeholder = t('siteLogPurposePh');
+        document.getElementById('lblSiteLogRemarks').textContent = t('lblSiteLogRemarks');
+        document.getElementById('siteLogRemarks').placeholder = t('siteLogRemarksPh');
+        document.getElementById('saveSiteLogBtnText').textContent = t('saveSiteLogBtn');
+        document.getElementById('siteLogTableHeading').textContent = t('siteLogTableHeading');
+        document.getElementById('siteLogSearch').placeholder = t('siteLogSearchPh');
+        document.getElementById('thSiteSr').textContent = t('thSiteSr');
+        document.getElementById('thSiteMonth').textContent = t('thSiteMonth');
+        document.getElementById('thSiteDate').textContent = t('thSiteDate');
+        document.getElementById('thSiteEvent').textContent = t('thSiteEvent');
+        document.getElementById('thSitePurpose').textContent = t('thSitePurpose');
+        document.getElementById('thSiteRemarks').textContent = t('thSiteRemarks');
+        document.getElementById('siteLogEmptyText').textContent = t('siteLogEmptyText');
+
+        var siteSortSel = document.getElementById('siteLogSort');
+        siteSortSel.innerHTML =
+          '<option value="date_desc">' + t('sortNewest') + '</option>' +
+          '<option value="date_asc">' + t('sortOldest') + '</option>';
+        siteSortSel.value = state.siteLogSort;
+
+        document.getElementById('editSiteLogTitle').textContent = t('editSiteLogTitle');
+        document.getElementById('editSiteLblDate').textContent = t('lblDate');
+        document.getElementById('editSiteLblEvent').textContent = t('lblSiteLogEvent');
+        document.getElementById('editSiteLblPurpose').textContent = t('lblSiteLogPurpose');
+        document.getElementById('editSiteLblRemarks').textContent = t('lblSiteLogRemarks');
+        document.getElementById('cancelEditSiteLogBtn').textContent = t('cancel');
+        document.getElementById('confirmEditSiteLogBtn').textContent = t('update');
+        document.getElementById('delSiteModalTitle').textContent = t('delSiteModalTitle');
+        document.getElementById('cancelDelSiteBtn').textContent = t('cancel');
+        document.getElementById('confirmDelSiteBtn').textContent = t('delConfirm');
+
+        updateSiteLogMonthPreview();
+
+        // Re-render current active view
+        if (state.view === 'add') renderAddView();
+        if (state.view === 'summary') renderSummaryView();
+        if (state.view === 'ledger') renderLedgerView();
+        if (state.view === 'sitelog') renderSiteLogView();
+      }
+
+      // ==================== HERO 3D PHOTO UPLOAD ====================
+      function renderHeroMedia() {
+        var img = document.getElementById('heroUploadedImg');
+        var svg = document.getElementById('heroArchSvg');
+        var resetBtn = document.getElementById('resetHeroBtn');
+        if (state.heroPhotoDataUrl) {
+          img.src = state.heroPhotoDataUrl;
+          img.classList.remove('hidden');
+          svg.classList.add('hidden');
+          resetBtn.classList.remove('hidden');
+        } else {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          svg.classList.remove('hidden');
+          resetBtn.classList.add('hidden');
+        }
+      }
+
+      function compressImageToJpeg(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var image = new Image();
+          image.onload = function () {
+            var maxDim = 900;
+            var w = image.width;
+            var h = image.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(image, 0, 0, w, h);
+            var quality = 0.78;
+            var dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > 480000 && quality > 0.3) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            callback(dataUrl);
+          };
+          image.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function handleHeroPhotoSelect(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageToJpeg(file, function (dataUrl) {
+          state.heroPhotoDataUrl = dataUrl;
+          saveLocalPhoto(dataUrl);
+          renderHeroMedia();
+          showToast(t('toastPhotoSaved'));
+          if (fb.ready && fb.db && fb.user) {
+            fb.db.collection('settings').doc('housePhoto').set({
+              dataUrl: dataUrl,
+              updatedAt: Date.now()
+            }).catch(function (err) {
+              console.error('Photo cloud save error:', err);
+            });
+          }
+        });
+        e.target.value = '';
+      }
+
+      function handleHeroPhotoReset() {
+        state.heroPhotoDataUrl = null;
+        saveLocalPhoto(null);
+        renderHeroMedia();
+        showToast(t('toastPhotoReset'));
+        if (fb.ready && fb.db && fb.user) {
+          fb.db.collection('settings').doc('housePhoto').set({
+            dataUrl: null,
+            updatedAt: Date.now()
+          }).catch(function (err) {
+            console.error('Photo cloud reset error:', err);
+          });
+        }
+      }
+
+      // ==================== RENDER: ADD EXPENSE VIEW ====================
+      function renderAddView() {
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+
+        document.getElementById('categoryGrid').innerHTML = CATEGORIES.map(function (cat) {
+          var active = state.formCategory === cat;
+          return '<button type="button" data-cat="' + cat + '" class="py-3 px-3 rounded-2xl border text-sm font-bold transition cursor-pointer ' +
+            (active
+              ? 'bg-terracotta text-white border-terracotta shadow-sm'
+              : 'bg-limestone-sand text-teak border-limestone-border hover:border-terracotta/50') +
+            '">' + catLabels[cat] + '</button>';
+        }).join('');
+
+        document.getElementById('paidByGrid').innerHTML = PAYERS.map(function (p) {
+          var active = state.formPaidBy === p;
+          return '<button type="button" data-payer="' + p + '" class="py-3 px-2 rounded-2xl border text-sm font-bold transition cursor-pointer ' +
+            (active
+              ? 'bg-teak text-white border-teak shadow-sm'
+              : 'bg-limestone-sand text-teak border-limestone-border hover:border-teak/40') +
+            '">' + payerLabels[p] + '</button>';
+        }).join('');
+
+        document.getElementById('remarkReqBadge').classList.toggle('hidden', state.formCategory !== 'Other');
+
+        document.getElementById('quickRemarkChips').innerHTML = t('quickChips').map(function (chip) {
+          return '<button type="button" data-quick-remark="' + escapeHTML(chip) + '" class="px-3 py-1.5 rounded-full bg-limestone-muted hover:bg-terracotta-soft hover:text-terracotta text-xs font-semibold text-teak shrink-0 transition cursor-pointer">' +
+            escapeHTML(chip) + '</button>';
+        }).join('');
+
+        // Recent 3 entries with quick Edit/Delete actions
+        var recent = state.expenses.slice().sort(function (a, b) {
+          return (b.date || '').localeCompare(a.date || '') || (b.createdAtMs || 0) - (a.createdAtMs || 0);
+        }).slice(0, 3);
+
+        var recentEl = document.getElementById('recentList');
+        if (recent.length === 0) {
+          recentEl.innerHTML = '<p class="text-xs font-semibold text-teak-muted py-3 text-center">' + t('noRecent') + '</p>';
+        } else {
+          recentEl.innerHTML = recent.map(function (item) {
+            var c = normCategory(item.category);
+            var p = normPayer(item.paidBy);
+            var rem = item.remark ? escapeHTML(item.remark) : '<span class="italic opacity-60">' + t('noRemark') + '</span>';
+            return '<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-limestone-sand border border-limestone-border">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + CAT_STYLES[c].pill + '">' + catLabels[c] + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + PAYER_STYLES[p].badge + '">' + payerLabels[p] + '</span>' +
+                  '<span class="text-[10px] font-semibold text-teak-muted">' + formatDisplayDate(item.date) + '</span>' +
+                '</div>' +
+                '<p class="text-xs font-semibold text-teak truncate mt-1">' + rem + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<span class="text-sm font-extrabold text-teak tabular-nums mr-1">' + formatINR(item.amount) + '</span>' +
+                '<button type="button" data-edit-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-teak hover:bg-limestone-muted transition cursor-pointer" aria-label="Edit">' +
+                  '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>' +
+                '</button>' +
+                '<button type="button" data-delete-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-red-600 hover:bg-red-50 transition cursor-pointer" aria-label="Delete">' +
+                  '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      // ==================== RENDER: SUMMARY & ANALYTICS VIEW ====================
+      function getSummaryFilteredExpenses() {
+        var now = new Date();
+        if (state.summaryPeriod === 'week') {
+          var ws = getWeekStart(now);
+          var we = new Date(ws);
+          we.setDate(we.getDate() + 6);
+          return state.expenses.filter(function (e) {
+            var d = parseLocalDate(e.date);
+            return d >= ws && d <= we;
+          });
+        }
+        if (state.summaryPeriod === 'month') {
+          var mk = getMonthKey(now);
+          return state.expenses.filter(function (e) {
+            return (e.date || '').indexOf(mk) === 0;
+          });
+        }
+        return state.expenses.slice();
+      }
+
+      function renderSummaryView() {
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+
+        var pBtns = document.querySelectorAll('.period-btn');
+        for (var i = 0; i < pBtns.length; i++) {
+          var active = pBtns[i].getAttribute('data-period') === state.summaryPeriod;
+          pBtns[i].className = 'period-btn py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer ' +
+            (active ? 'bg-terracotta text-white shadow-xs' : 'text-teak-muted hover:text-teak');
+        }
+
+        var items = getSummaryFilteredExpenses();
+        var total = items.reduce(function (sum, e) { return sum + (Number(e.amount) || 0); }, 0);
+
+        var periodTitles = { week: t('periodWeek'), month: t('periodMonth'), all: t('periodAll') };
+        document.getElementById('summaryHeroPeriod').textContent = periodTitles[state.summaryPeriod];
+        document.getElementById('summaryHeroTotal').textContent = formatINR(total);
+        document.getElementById('summaryHeroCount').textContent = t('countLabel')(items.length);
+        document.getElementById('chartCenterTotal').textContent = formatINR(total);
+
+        var catTotals = { Contractor: 0, Food: 0, Hardware: 0, Other: 0 };
+        var payerTotals = { Vaibhav: 0, Shailesh: 0, Pappa: 0 };
+        items.forEach(function (e) {
+          var c = normCategory(e.category);
+          var p = normPayer(e.paidBy);
+          var amt = Number(e.amount) || 0;
+          catTotals[c] += amt;
+          payerTotals[p] += amt;
+        });
+
+        // Defensive Chart.js Doughnut Rendering
+        var chartWrap = document.getElementById('chartContainer');
+        var chartEmpty = document.getElementById('chartEmpty');
+        if (total <= 0) {
+          chartWrap.classList.add('hidden');
+          chartEmpty.classList.remove('hidden');
+          if (state.chartInstance) {
+            state.chartInstance.destroy();
+            state.chartInstance = null;
+          }
+        } else {
+          chartWrap.classList.remove('hidden');
+          chartEmpty.classList.add('hidden');
+          if (typeof window.Chart !== 'undefined') {
+            try {
+              var ctx = document.getElementById('categoryChart').getContext('2d');
+              if (state.chartInstance) state.chartInstance.destroy();
+              state.chartInstance = new window.Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                  labels: CATEGORIES.map(function (c) { return catLabels[c]; }),
+                  datasets: [{
+                    data: CATEGORIES.map(function (c) { return catTotals[c]; }),
+                    backgroundColor: CATEGORIES.map(function (c) { return CAT_STYLES[c].hex; }),
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF',
+                    hoverOffset: 6
+                  }]
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  cutout: '68%',
+                  plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                      callbacks: {
+                        label: function (ctx) {
+                          var val = ctx.raw || 0;
+                          var pct = total > 0 ? Math.round((val / total) * 100) : 0;
+                          return ' ' + formatINR(val) + ' (' + pct + '%)';
+                        }
+                      }
+                    }
+                  }
+                }
+              });
+            } catch (chartErr) {
+              console.error('Chart render error:', chartErr);
+            }
+          }
+        }
+
+        // Category Legend
+        document.getElementById('categoryLegend').innerHTML = CATEGORIES.map(function (c) {
+          var amt = catTotals[c];
+          var pct = total > 0 ? Math.round((amt / total) * 100) : 0;
+          return '<div class="flex items-center justify-between text-xs">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="w-3 h-3 rounded-full shrink-0" style="background-color:' + CAT_STYLES[c].hex + '"></span>' +
+              '<span class="font-bold text-teak">' + catLabels[c] + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 tabular-nums">' +
+              '<span class="text-teak-muted font-semibold">' + pct + '%</span>' +
+              '<span class="font-extrabold text-teak">' + formatINR(amt) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Paid By Breakdown
+        document.getElementById('paidByBreakdownList').innerHTML = PAYERS.map(function (p) {
+          var amt = payerTotals[p];
+          var pct = total > 0 ? Math.round((amt / total) * 100) : 0;
+          return '<div class="space-y-1.5">' +
+            '<div class="flex items-center justify-between text-xs">' +
+              '<span class="font-extrabold text-teak">' + payerLabels[p] + '</span>' +
+              '<span class="font-extrabold text-teak tabular-nums">' + formatINR(amt) + ' <span class="text-teak-muted font-semibold">(' + pct + '%)</span></span>' +
+            '</div>' +
+            '<div class="w-full h-2.5 rounded-full bg-limestone-muted overflow-hidden">' +
+              '<div class="h-full rounded-full transition-all duration-300 ' + PAYER_STYLES[p].bar + '" style="width:' + pct + '%"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        renderExportPanel();
+      }
+
+      // ==================== PHASE 2: EXCEL (.XLSX) EXPORT ====================
+      function renderExportPanel() {
+        var esBtns = document.querySelectorAll('.export-scope-btn');
+        for (var i = 0; i < esBtns.length; i++) {
+          var active = esBtns[i].getAttribute('data-export-scope') === state.exportScope;
+          esBtns[i].className = 'export-scope-btn py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer ' +
+            (active ? 'bg-sage text-white shadow-xs' : 'text-teak-muted hover:text-teak');
+        }
+
+        var periodWrap = document.getElementById('exportPeriodWrap');
+        var periodSel = document.getElementById('exportPeriodSelect');
+
+        if (state.exportScope === 'all') {
+          periodWrap.classList.add('hidden');
+        } else if (state.exportScope === 'week') {
+          periodWrap.classList.remove('hidden');
+          var currentWeekKey = getWeekKeyFromDate(new Date());
+          var weekSet = {};
+          weekSet[currentWeekKey] = true;
+          state.expenses.forEach(function (e) {
+            if (e.date) weekSet[getWeekKeyFromDate(parseLocalDate(e.date))] = true;
+          });
+          var sortedWeeks = Object.keys(weekSet).sort(function (a, b) { return b.localeCompare(a); });
+          if (sortedWeeks.indexOf(state.exportPeriodKey) === -1) state.exportPeriodKey = sortedWeeks[0];
+
+          periodSel.innerHTML = sortedWeeks.map(function (wk) {
+            var lbl = formatWeekRange(parseLocalDate(wk));
+            var tag = wk === currentWeekKey ? ' (' + t('thisWeekTag') + ')' : '';
+            return '<option value="' + wk + '">' + lbl + tag + '</option>';
+          }).join('');
+          periodSel.value = state.exportPeriodKey;
+        } else {
+          periodWrap.classList.remove('hidden');
+          var currentMonthKey = getMonthKey(new Date());
+          var monthSet = {};
+          monthSet[currentMonthKey] = true;
+          state.expenses.forEach(function (e) {
+            if (e.date && e.date.length >= 7) monthSet[e.date.slice(0, 7)] = true;
+          });
+          var sortedMonths = Object.keys(monthSet).sort(function (a, b) { return b.localeCompare(a); });
+          if (sortedMonths.indexOf(state.exportPeriodKey) === -1) state.exportPeriodKey = sortedMonths[0];
+
+          periodSel.innerHTML = sortedMonths.map(function (mk) {
+            var lbl = formatMonthKeyLabel(mk);
+            var tag = mk === currentMonthKey ? ' (' + t('thisMonthTag') + ')' : '';
+            return '<option value="' + mk + '">' + lbl + tag + '</option>';
+          }).join('');
+          periodSel.value = state.exportPeriodKey;
+        }
+
+        var ds = getExportDataset();
+        var total = ds.items.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+        document.getElementById('exportPreviewText').textContent = t('countLabel')(ds.items.length) + ' • ' + formatINR(total);
+      }
+
+      function getExportDataset() {
+        var items = [];
+        var periodLabel = 'All Time';
+        var fileName = 'GrihaLedger_All_Expenses.xlsx';
+
+        if (state.exportScope === 'week') {
+          var ws = parseLocalDate(state.exportPeriodKey || getWeekKeyFromDate(new Date()));
+          var we = new Date(ws);
+          we.setDate(we.getDate() + 6);
+          var startIso = ws.getFullYear() + '-' + String(ws.getMonth() + 1).padStart(2, '0') + '-' + String(ws.getDate()).padStart(2, '0');
+          var endIso = we.getFullYear() + '-' + String(we.getMonth() + 1).padStart(2, '0') + '-' + String(we.getDate()).padStart(2, '0');
+
+          items = state.expenses.filter(function (e) {
+            var d = parseLocalDate(e.date);
+            return d >= ws && d <= we;
+          });
+          periodLabel = 'Weekly (' + formatWeekRange(ws) + ')';
+          fileName = 'GrihaLedger_Weekly_' + startIso + '_to_' + endIso + '.xlsx';
+        } else if (state.exportScope === 'month') {
+          var mk = state.exportPeriodKey || getMonthKey(new Date());
+          items = state.expenses.filter(function (e) { return (e.date || '').indexOf(mk) === 0; });
+          periodLabel = 'Monthly (' + formatMonthKeyLabel(mk) + ')';
+          fileName = 'GrihaLedger_Monthly_' + mk + '.xlsx';
+        } else {
+          items = state.expenses.slice();
+        }
+
+        items.sort(function (a, b) {
+          return (a.date || '').localeCompare(b.date || '') || (a.createdAtMs || 0) - (b.createdAtMs || 0);
+        });
+        return { items: items, periodLabel: periodLabel, fileName: fileName };
+      }
+
+      function handleExcelExport() {
+        if (typeof window.XLSX === 'undefined') {
+          showToast(t('toastXlsxLoading'), true);
+          return;
+        }
+
+        var ds = getExportDataset();
+        if (ds.items.length === 0) {
+          showToast(t('toastExportEmpty'), true);
+          return;
+        }
+
+        try {
+          var XLSX = window.XLSX;
+          var wb = XLSX.utils.book_new();
+          var generatedStr = new Date().toLocaleString('en-IN', {
+            day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+
+          var totalAmount = ds.items.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+          var catTotals = { Contractor: 0, Food: 0, Hardware: 0, Other: 0 };
+          var catCounts = { Contractor: 0, Food: 0, Hardware: 0, Other: 0 };
+          var payerTotals = { Vaibhav: 0, Shailesh: 0, Pappa: 0 };
+          var payerCounts = { Vaibhav: 0, Shailesh: 0, Pappa: 0 };
+
+          ds.items.forEach(function (e) {
+            var c = normCategory(e.category);
+            var p = normPayer(e.paidBy);
+            var amt = Number(e.amount) || 0;
+            catTotals[c] += amt;
+            catCounts[c] += 1;
+            payerTotals[p] += amt;
+            payerCounts[p] += 1;
+          });
+
+          // ---------- SHEET 1: Expenses ----------
+          var sheet1Rows = [
+            ['GrihaLedger — Home Renovation Expense Report'],
+            ['Period: ' + ds.periodLabel + ' | Generated: ' + generatedStr],
+            [],
+            ['Sr. No.', 'Date', 'Day', 'Category', 'Paid By', 'Remark / Description', 'Amount (INR)']
+          ];
+
+          ds.items.forEach(function (item, idx) {
+            var d = parseLocalDate(item.date);
+            var dayName = d.toLocaleDateString('en-IN', { weekday: 'short' });
+            sheet1Rows.push([
+              idx + 1,
+              item.date || '',
+              dayName,
+              normCategory(item.category),
+              normPayer(item.paidBy),
+              item.remark || '',
+              Number(item.amount) || 0
+            ]);
+          });
+
+          var firstDataRow = 5;
+          var lastDataRow = firstDataRow + ds.items.length - 1;
+          var totalRowIdx = lastDataRow + 1;
+
+          sheet1Rows.push([
+            '', '', '', '', 'TOTAL',
+            ds.items.length + (ds.items.length === 1 ? ' entry' : ' entries'),
+            { t: 'n', v: totalAmount, f: 'SUM(G' + firstDataRow + ':G' + lastDataRow + ')', z: '#,##0' }
+          ]);
+
+          // Compact Paid-By & Category Summation Blocks
+          sheet1Rows.push([], []);
+          sheet1Rows.push(['Paid By Summary', '', 'Entries', 'Amount (INR)', '', 'Category Summary', 'Amount (INR)']);
+          var quickStartRow = totalRowIdx + 4;
+          var maxQuick = Math.max(PAYERS.length, CATEGORIES.length);
+          for (var i = 0; i < maxQuick; i++) {
+            var p = PAYERS[i];
+            var c = CATEGORIES[i];
+            sheet1Rows.push([
+              p || '',
+              '',
+              p ? payerCounts[p] : '',
+              p ? { t: 'n', v: payerTotals[p], z: '#,##0' } : '',
+              '',
+              c || '',
+              c ? { t: 'n', v: catTotals[c], z: '#,##0' } : ''
+            ]);
+          }
+          var quickEndPayer = quickStartRow + PAYERS.length - 1;
+          var quickEndCat = quickStartRow + CATEGORIES.length - 1;
+          sheet1Rows.push([
+            'TOTAL', '',
+            { t: 'n', v: ds.items.length, f: 'SUM(C' + quickStartRow + ':C' + quickEndPayer + ')' },
+            { t: 'n', v: totalAmount, f: 'SUM(D' + quickStartRow + ':D' + quickEndPayer + ')', z: '#,##0' },
+            '',
+            'TOTAL',
+            { t: 'n', v: totalAmount, f: 'SUM(G' + quickStartRow + ':G' + quickEndCat + ')', z: '#,##0' }
+          ]);
+
+          var ws1 = XLSX.utils.aoa_to_sheet(sheet1Rows);
+          for (var r = firstDataRow; r <= lastDataRow; r++) {
+            var ref = 'G' + r;
+            if (ws1[ref]) ws1[ref].z = '#,##0';
+          }
+          ws1['!cols'] = [
+            { wch: 9 },
+            { wch: 13 },
+            { wch: 8 },
+            { wch: 15 },
+            { wch: 13 },
+            { wch: 36 },
+            { wch: 16 }
+          ];
+          XLSX.utils.book_append_sheet(wb, ws1, 'Expenses');
+
+          // ---------- SHEET 2: Summary ----------
+          var sheet2Rows = [
+            ['GrihaLedger — Renovation Expense Summary'],
+            ['Period: ' + ds.periodLabel + ' | Generated: ' + generatedStr],
+            [],
+            ['SECTION A — CATEGORY-WISE SUMMARY'],
+            ['Category', 'Entries', 'Total Amount (INR)', '% Share']
+          ];
+
+          var catStartRow = 6;
+          CATEGORIES.forEach(function (cat) {
+            var amt = catTotals[cat];
+            sheet2Rows.push([
+              cat,
+              catCounts[cat],
+              { t: 'n', v: amt, z: '#,##0' },
+              { t: 'n', v: totalAmount > 0 ? amt / totalAmount : 0, z: '0.0%' }
+            ]);
+          });
+          var catEndRow = catStartRow + CATEGORIES.length - 1;
+          sheet2Rows.push([
+            'GRAND TOTAL',
+            { t: 'n', v: ds.items.length, f: 'SUM(B' + catStartRow + ':B' + catEndRow + ')' },
+            { t: 'n', v: totalAmount, f: 'SUM(C' + catStartRow + ':C' + catEndRow + ')', z: '#,##0' },
+            { t: 'n', v: totalAmount > 0 ? 1 : 0, z: '0.0%' }
+          ]);
+
+          sheet2Rows.push([], ['SECTION B — PAID-BY SUMMARY'], ['Paid By', 'Entries', 'Total Amount (INR)', '% Share']);
+          var payerStartRow = sheet2Rows.length + 1;
+          PAYERS.forEach(function (py) {
+            var amt = payerTotals[py];
+            sheet2Rows.push([
+              py,
+              payerCounts[py],
+              { t: 'n', v: amt, z: '#,##0' },
+              { t: 'n', v: totalAmount > 0 ? amt / totalAmount : 0, z: '0.0%' }
+            ]);
+          });
+          var payerEndRow = payerStartRow + PAYERS.length - 1;
+          sheet2Rows.push([
+            'GRAND TOTAL',
+            { t: 'n', v: ds.items.length, f: 'SUM(B' + payerStartRow + ':B' + payerEndRow + ')' },
+            { t: 'n', v: totalAmount, f: 'SUM(C' + payerStartRow + ':C' + payerEndRow + ')', z: '#,##0' },
+            { t: 'n', v: totalAmount > 0 ? 1 : 0, z: '0.0%' }
+          ]);
+
+          // Section C — Month-wise or Week-wise Trend
+          var isAll = state.exportScope === 'all';
+          var trendMap = {};
+          ds.items.forEach(function (e) {
+            var d = parseLocalDate(e.date);
+            var key = isAll ? getMonthKey(d) : getWeekKeyFromDate(d);
+            var label = isAll ? formatMonthKeyLabel(key) : formatWeekRange(parseLocalDate(key));
+            if (!trendMap[key]) trendMap[key] = { key: key, label: label, count: 0, total: 0 };
+            trendMap[key].count += 1;
+            trendMap[key].total += Number(e.amount) || 0;
+          });
+          var trendList = Object.keys(trendMap).sort().map(function (k) { return trendMap[k]; });
+          sheet2Rows.push(
+            [],
+            [isAll ? 'SECTION C — MONTH-WISE SUMMARY' : 'SECTION C — WEEK-WISE SUMMARY'],
+            [isAll ? 'Month' : 'Week', 'Entries', 'Total Amount (INR)', '% Share']
+          );
+          var trendStartRow = sheet2Rows.length + 1;
+          trendList.forEach(function (tr) {
+            sheet2Rows.push([
+              tr.label,
+              tr.count,
+              { t: 'n', v: tr.total, z: '#,##0' },
+              { t: 'n', v: totalAmount > 0 ? tr.total / totalAmount : 0, z: '0.0%' }
+            ]);
+          });
+          var trendEndRow = trendStartRow + trendList.length - 1;
+          sheet2Rows.push([
+            'GRAND TOTAL',
+            { t: 'n', v: ds.items.length, f: 'SUM(B' + trendStartRow + ':B' + trendEndRow + ')' },
+            { t: 'n', v: totalAmount, f: 'SUM(C' + trendStartRow + ':C' + trendEndRow + ')', z: '#,##0' },
+            { t: 'n', v: totalAmount > 0 ? 1 : 0, z: '0.0%' }
+          ]);
+
+          var ws2 = XLSX.utils.aoa_to_sheet(sheet2Rows);
+          ws2['!cols'] = [{ wch: 28 }, { wch: 12 }, { wch: 20 }, { wch: 12 }];
+          XLSX.utils.book_append_sheet(wb, ws2, 'Summary');
+
+          XLSX.writeFile(wb, ds.fileName);
+          showToast(t('toastExportSuccess'));
+        } catch (err) {
+          console.error('Excel export error:', err);
+          showToast(t('toastError'), true);
+        }
+      }
+
+      // ==================== RENDER: LEDGER VIEW ====================
+      function renderLedgerView() {
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+
+        var gBtns = document.querySelectorAll('.group-btn');
+        for (var i = 0; i < gBtns.length; i++) {
+          var active = gBtns[i].getAttribute('data-group') === state.ledgerGroup;
+          gBtns[i].className = 'group-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer ' +
+            (active ? 'bg-terracotta text-white shadow-xs' : 'text-teak-muted hover:text-teak');
+        }
+
+        var hasFilters = state.ledgerFilterPaid !== 'all' || state.ledgerFilterCat !== 'all' || state.ledgerSearch.trim() !== '';
+        document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasFilters);
+
+        var q = state.ledgerSearch.toLowerCase().trim();
+        var list = state.expenses.filter(function (e) {
+          var c = normCategory(e.category);
+          var p = normPayer(e.paidBy);
+          if (state.ledgerFilterPaid !== 'all' && p !== state.ledgerFilterPaid) return false;
+          if (state.ledgerFilterCat !== 'all' && c !== state.ledgerFilterCat) return false;
+          if (q) {
+            var hay = ((e.remark || '') + ' ' + (e.date || '') + ' ' + formatDisplayDate(e.date) + ' ' + c + ' ' + (catLabels[c] || '') + ' ' + p + ' ' + (payerLabels[p] || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.ledgerSort === 'date_desc') return (b.date || '').localeCompare(a.date || '') || (b.createdAtMs || 0) - (a.createdAtMs || 0);
+          if (state.ledgerSort === 'date_asc') return (a.date || '').localeCompare(b.date || '') || (a.createdAtMs || 0) - (b.createdAtMs || 0);
+          if (state.ledgerSort === 'amount_desc') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+          if (state.ledgerSort === 'amount_asc') return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+          return 0;
+        });
+
+        var total = list.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+        document.getElementById('ledgerCountText').textContent = t('countLabel')(list.length);
+        document.getElementById('ledgerTotalVal').textContent = formatINR(total);
+
+        var container = document.getElementById('ledgerList');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="bg-white rounded-3xl border border-limestone-border p-10 text-center text-sm font-semibold text-teak-muted">' + t('noMatches') + '</div>';
+          return;
+        }
+
+        if (state.ledgerGroup === 'all') {
+          container.innerHTML = '<div class="space-y-2.5">' + list.map(renderExpenseRow).join('') + '</div>';
+          return;
+        }
+
+        var groupMap = {};
+        list.forEach(function (item) {
+          var d = parseLocalDate(item.date);
+          var key, title;
+          if (state.ledgerGroup === 'month') {
+            key = getMonthKey(d);
+            title = formatMonthKeyLabel(key);
+          } else {
+            var ws = getWeekStart(d);
+            key = getWeekKeyFromDate(d);
+            title = formatWeekRange(ws);
+          }
+          if (!groupMap[key]) groupMap[key] = { key: key, title: title, items: [], subtotal: 0 };
+          groupMap[key].items.push(item);
+          groupMap[key].subtotal += Number(item.amount) || 0;
+        });
+
+        var groups = Object.keys(groupMap).sort(function (a, b) {
+          return state.ledgerSort === 'date_asc' ? a.localeCompare(b) : b.localeCompare(a);
+        }).map(function (k) { return groupMap[k]; });
+
+        container.innerHTML = groups.map(function (g) {
+          return '<div class="space-y-2.5">' +
+            '<div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-teak text-white shadow-xs">' +
+              '<span class="text-xs font-bold">' + g.title + ' <span class="opacity-70">(' + g.items.length + ')</span></span>' +
+              '<span class="text-xs font-extrabold text-amber-200 tabular-nums">' + formatINR(g.subtotal) + '</span>' +
+            '</div>' +
+            '<div class="space-y-2">' + g.items.map(renderExpenseRow).join('') + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderExpenseRow(item) {
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+        var c = normCategory(item.category);
+        var p = normPayer(item.paidBy);
+        var remark = item.remark ? escapeHTML(item.remark) : '<span class="italic opacity-60">' + t('noRemark') + '</span>';
+
+        return '<div class="bg-white rounded-2xl border border-limestone-border p-4 flex items-start justify-between gap-3 shadow-xs">' +
+          '<div class="min-w-0 flex-1 space-y-1.5">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + CAT_STYLES[c].pill + '">' + catLabels[c] + '</span>' +
+              '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + PAYER_STYLES[p].badge + '">' + payerLabels[p] + '</span>' +
+              '<span class="text-[11px] font-medium text-teak-muted">' + formatDisplayDate(item.date) + '</span>' +
+            '</div>' +
+            '<p class="text-sm font-semibold text-teak break-words">' + remark + '</p>' +
+          '</div>' +
+          '<div class="flex flex-col items-end gap-1.5 shrink-0">' +
+            '<span class="text-base font-extrabold text-teak tabular-nums">' + formatINR(item.amount) + '</span>' +
+            '<div class="flex items-center gap-1">' +
+              '<button type="button" data-edit-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-teak hover:bg-limestone-muted transition cursor-pointer" aria-label="Edit">' +
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>' +
+              '</button>' +
+              '<button type="button" data-delete-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-red-600 hover:bg-red-50 transition cursor-pointer" aria-label="Delete">' +
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // ==================== CRUD HANDLERS ====================
+      function handleAddSubmit(e) {
+        e.preventDefault();
+        var dateVal = document.getElementById('expenseDate').value;
+        var amtVal = parseAmountInput(document.getElementById('expenseAmount').value);
+        var remarkVal = document.getElementById('expenseRemark').value.trim();
+        var errEl = document.getElementById('formError');
+
+        if (!dateVal) { errEl.textContent = t('errDate'); errEl.classList.remove('hidden'); return; }
+        if (amtVal <= 0) { errEl.textContent = t('errAmount'); errEl.classList.remove('hidden'); return; }
+        if (state.formCategory === 'Other' && !remarkVal) {
+          errEl.textContent = t('errOtherRemark');
+          errEl.classList.remove('hidden');
+          document.getElementById('expenseRemark').focus();
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        var btn = document.getElementById('saveExpenseBtn');
+        var txt = document.getElementById('saveBtnText');
+        btn.disabled = true;
+        txt.textContent = t('saving');
+
+        var entryData = {
+          date: dateVal,
+          amount: Math.round(amtVal * 100) / 100,
+          category: state.formCategory,
+          paidBy: state.formPaidBy,
+          remark: remarkVal,
+          createdAtMs: Date.now()
+        };
+
+        function finishAdd() {
+          document.getElementById('expenseAmount').value = '';
+          document.getElementById('expenseRemark').value = '';
+          document.getElementById('amountPreview').textContent = '₹0';
+          btn.disabled = false;
+          txt.textContent = t('saveExpense');
+        }
+
+        if (fb.ready && fb.db && fb.user) {
+          fb.db.collection('expenses').add(entryData).then(function () {
+            finishAdd();
+            showToast(t('toastSaved'));
+          }).catch(function (err) {
+            console.error('Firestore add error:', err);
+            state.expenses.unshift(Object.assign({ id: 'local_' + Date.now() }, entryData));
+            saveLocalExpenses();
+            renderAddView();
+            finishAdd();
+            showToast(t('toastSaved'));
+          });
+        } else {
+          state.expenses.unshift(Object.assign({ id: 'local_' + Date.now() }, entryData));
+          saveLocalExpenses();
+          renderAddView();
+          finishAdd();
+          showToast(t('toastSaved'));
+        }
+      }
+
+      function openEditModal(id) {
+        var item = null;
+        for (var i = 0; i < state.expenses.length; i++) {
+          if (state.expenses[i].id === id) { item = state.expenses[i]; break; }
+        }
+        if (!item) return;
+        state.editingId = id;
+
+        var catLabels = t('categories');
+        var payerLabels = t('payers');
+        document.getElementById('editCategory').innerHTML = CATEGORIES.map(function (c) {
+          return '<option value="' + c + '">' + catLabels[c] + '</option>';
+        }).join('');
+        document.getElementById('editPaidBy').innerHTML = PAYERS.map(function (p) {
+          return '<option value="' + p + '">' + payerLabels[p] + '</option>';
+        }).join('');
+
+        document.getElementById('editDate').value = item.date || getOffsetDateISO(0);
+        document.getElementById('editAmount').value = item.amount;
+        document.getElementById('editCategory').value = normCategory(item.category);
+        document.getElementById('editPaidBy').value = normPayer(item.paidBy);
+        document.getElementById('editRemark').value = item.remark || '';
+        document.getElementById('editFormError').classList.add('hidden');
+        document.getElementById('editModal').classList.remove('hidden');
+      }
+
+      function handleEditSubmit(e) {
+        e.preventDefault();
+        if (!state.editingId) return;
+
+        var dateVal = document.getElementById('editDate').value;
+        var amtVal = parseAmountInput(document.getElementById('editAmount').value);
+        var catVal = document.getElementById('editCategory').value;
+        var paidVal = document.getElementById('editPaidBy').value;
+        var remarkVal = document.getElementById('editRemark').value.trim();
+        var errEl = document.getElementById('editFormError');
+
+        if (!dateVal) { errEl.textContent = t('errDate'); errEl.classList.remove('hidden'); return; }
+        if (amtVal <= 0) { errEl.textContent = t('errAmount'); errEl.classList.remove('hidden'); return; }
+        if (catVal === 'Other' && !remarkVal) { errEl.textContent = t('errOtherRemark'); errEl.classList.remove('hidden'); return; }
+
+        var updated = {
+          date: dateVal,
+          amount: Math.round(amtVal * 100) / 100,
+          category: catVal,
+          paidBy: paidVal,
+          remark: remarkVal
+        };
+
+        var id = state.editingId;
+        state.editingId = null;
+        document.getElementById('editModal').classList.add('hidden');
+
+        // Always update local cache immediately for snappy UI
+        for (var i = 0; i < state.expenses.length; i++) {
+          if (state.expenses[i].id === id) {
+            state.expenses[i] = Object.assign({}, state.expenses[i], updated);
+            break;
+          }
+        }
+        saveLocalExpenses();
+        if (state.view === 'add') renderAddView();
+        if (state.view === 'summary') renderSummaryView();
+        if (state.view === 'ledger') renderLedgerView();
+
+        if (fb.ready && fb.db && fb.user && id.indexOf('local_') !== 0) {
+          fb.db.collection('expenses').doc(id).update(updated).then(function () {
+            showToast(t('toastUpdated'));
+          }).catch(function (err) {
+            console.error('Firestore update error:', err);
+            showToast(t('toastUpdated'));
+          });
+        } else {
+          showToast(t('toastUpdated'));
+        }
+      }
+
+      function openDeleteModal(id) {
+        var item = null;
+        for (var i = 0; i < state.expenses.length; i++) {
+          if (state.expenses[i].id === id) { item = state.expenses[i]; break; }
+        }
+        if (!item) return;
+        state.deletingId = id;
+        var c = normCategory(item.category);
+        var p = normPayer(item.paidBy);
+        document.getElementById('delModalDesc').textContent = t('delDesc')(
+          formatINR(item.amount),
+          t('categories')[c],
+          t('payers')[p]
+        );
+        document.getElementById('deleteModal').classList.remove('hidden');
+      }
+
+      function confirmDelete() {
+        if (!state.deletingId) return;
+        var id = state.deletingId;
+        state.deletingId = null;
+        document.getElementById('deleteModal').classList.add('hidden');
+
+        state.expenses = state.expenses.filter(function (x) { return x.id !== id; });
+        saveLocalExpenses();
+        if (state.view === 'add') renderAddView();
+        if (state.view === 'summary') renderSummaryView();
+        if (state.view === 'ledger') renderLedgerView();
+
+        if (fb.ready && fb.db && fb.user && id.indexOf('local_') !== 0) {
+          fb.db.collection('expenses').doc(id).delete().then(function () {
+            showToast(t('toastDeleted'));
+          }).catch(function (err) {
+            console.error('Firestore delete error:', err);
+            showToast(t('toastDeleted'));
+          });
+        } else {
+          showToast(t('toastDeleted'));
+        }
+      }
+
+      // ==================== SECTION 5: SITE LOG RENDER & CRUD ====================
+      function formatShortMonthFromISO(isoStr) {
+        var d = parseLocalDate(isoStr);
+        var locale = state.lang === 'mr' ? 'mr-IN' : 'en-IN';
+        return d.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
+      }
+
+      function updateSiteLogMonthPreview() {
+        var dateEl = document.getElementById('siteLogDate');
+        var badge = document.getElementById('siteLogMonthPreview');
+        if (!dateEl || !badge) return;
+        badge.textContent = formatShortMonthFromISO(dateEl.value || getOffsetDateISO(0));
+      }
+
+      function renderSiteLogView() {
+        updateSiteLogMonthPreview();
+
+        // Render bilingual quick-fill milestone chips
+        document.getElementById('siteLogQuickChips').innerHTML = t('siteLogChips').map(function (chip) {
+          return '<button type="button" data-sitelog-chip="' + escapeHTML(chip) + '" class="px-3 py-1.5 rounded-full bg-limestone-muted hover:bg-terracotta-soft hover:text-terracotta text-xs font-semibold text-teak shrink-0 transition cursor-pointer">' +
+            escapeHTML(chip) + '</button>';
+        }).join('');
+
+        var q = state.siteLogSearch.toLowerCase().trim();
+        var list = state.siteLogs.filter(function (item) {
+          if (!q) return true;
+          var monthLabel = formatShortMonthFromISO(item.date);
+          var hay = ((item.event || '') + ' ' + (item.purpose || '') + ' ' + (item.remarks || '') + ' ' + (item.date || '') + ' ' + monthLabel + ' ' + formatDisplayDate(item.date)).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        list.sort(function (a, b) {
+          if (state.siteLogSort === 'date_asc') {
+            return (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0);
+          }
+          return (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        document.getElementById('siteLogCountBadge').textContent = t('countLabel')(list.length);
+
+        var tbody = document.getElementById('siteLogTableBody');
+        var emptyEl = document.getElementById('siteLogEmpty');
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        tbody.innerHTML = list.map(function (item, idx) {
+          var monthStr = formatShortMonthFromISO(item.date);
+          var dateStr = formatDisplayDate(item.date);
+          var remarksHtml = item.remarks ? escapeHTML(item.remarks) : '<span class="text-teak-muted/60">—</span>';
+
+          return '<tr class="hover:bg-limestone-sand/70 transition">' +
+            '<td class="py-3.5 px-3.5 font-bold text-teak-muted tabular-nums align-top">' + (idx + 1) + '</td>' +
+            '<td class="py-3.5 px-3.5 align-top whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-sage-soft text-sage text-[11px] font-bold">' + escapeHTML(monthStr) + '</span></td>' +
+            '<td class="py-3.5 px-3.5 font-semibold text-teak-muted whitespace-nowrap align-top">' + escapeHTML(dateStr) + '</td>' +
+            '<td class="py-3.5 px-3.5 font-bold text-teak align-top">' + escapeHTML(item.event) + '</td>' +
+            '<td class="py-3.5 px-3.5 text-teak align-top">' + escapeHTML(item.purpose) + '</td>' +
+            '<td class="py-3.5 px-3.5 text-teak-muted align-top">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<span class="break-words">' + remarksHtml + '</span>' +
+                '<div class="flex items-center gap-0.5 shrink-0">' +
+                  '<button type="button" data-edit-sitelog-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-teak hover:bg-limestone-muted transition cursor-pointer" aria-label="Edit">' +
+                    '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>' +
+                  '</button>' +
+                  '<button type="button" data-delete-sitelog-id="' + escapeHTML(item.id) + '" class="p-1.5 rounded-lg text-teak-muted hover:text-red-600 hover:bg-red-50 transition cursor-pointer" aria-label="Delete">' +
+                    '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function handleSiteLogSubmit(e) {
+        e.preventDefault();
+        var dateVal = document.getElementById('siteLogDate').value;
+        var eventVal = document.getElementById('siteLogEvent').value.trim();
+        var purposeVal = document.getElementById('siteLogPurpose').value.trim();
+        var remarksVal = document.getElementById('siteLogRemarks').value.trim();
+        var errEl = document.getElementById('siteLogFormError');
+
+        if (!dateVal) { errEl.textContent = t('errDate'); errEl.classList.remove('hidden'); return; }
+        if (!eventVal) { errEl.textContent = t('errSiteEvent'); errEl.classList.remove('hidden'); document.getElementById('siteLogEvent').focus(); return; }
+        if (!purposeVal) { errEl.textContent = t('errSitePurpose'); errEl.classList.remove('hidden'); document.getElementById('siteLogPurpose').focus(); return; }
+
+        errEl.classList.add('hidden');
+        var btn = document.getElementById('saveSiteLogBtn');
+        var txt = document.getElementById('saveSiteLogBtnText');
+        btn.disabled = true;
+        txt.textContent = t('saving');
+
+        var entryData = {
+          date: dateVal,
+          event: eventVal,
+          purpose: purposeVal,
+          remarks: remarksVal,
+          createdAt: Date.now()
+        };
+
+        function finishSiteAdd() {
+          document.getElementById('siteLogEvent').value = '';
+          document.getElementById('siteLogPurpose').value = '';
+          document.getElementById('siteLogRemarks').value = '';
+          btn.disabled = false;
+          txt.textContent = t('saveSiteLogBtn');
+        }
+
+        if (fb.ready && fb.db && fb.user) {
+          fb.db.collection('siteLogs').add(entryData).then(function () {
+            finishSiteAdd();
+            showToast(t('toastSiteSaved'));
+          }).catch(function (err) {
+            console.error('Firestore siteLogs add error:', err);
+            state.siteLogs.unshift(Object.assign({ id: 'local_site_' + Date.now() }, entryData));
+            saveLocalSiteLogs();
+            renderSiteLogView();
+            finishSiteAdd();
+            showToast(t('toastSiteSaved'));
+          });
+        } else {
+          state.siteLogs.unshift(Object.assign({ id: 'local_site_' + Date.now() }, entryData));
+          saveLocalSiteLogs();
+          renderSiteLogView();
+          finishSiteAdd();
+          showToast(t('toastSiteSaved'));
+        }
+      }
+
+      function openEditSiteLogModal(id) {
+        var item = null;
+        for (var i = 0; i < state.siteLogs.length; i++) {
+          if (state.siteLogs[i].id === id) { item = state.siteLogs[i]; break; }
+        }
+        if (!item) return;
+        state.editingSiteLogId = id;
+        document.getElementById('editSiteDate').value = item.date || getOffsetDateISO(0);
+        document.getElementById('editSiteEvent').value = item.event || '';
+        document.getElementById('editSitePurpose').value = item.purpose || '';
+        document.getElementById('editSiteRemarks').value = item.remarks || '';
+        document.getElementById('editSiteFormError').classList.add('hidden');
+        document.getElementById('editSiteLogModal').classList.remove('hidden');
+      }
+
+      function handleEditSiteLogSubmit(e) {
+        e.preventDefault();
+        if (!state.editingSiteLogId) return;
+
+        var dateVal = document.getElementById('editSiteDate').value;
+        var eventVal = document.getElementById('editSiteEvent').value.trim();
+        var purposeVal = document.getElementById('editSitePurpose').value.trim();
+        var remarksVal = document.getElementById('editSiteRemarks').value.trim();
+        var errEl = document.getElementById('editSiteFormError');
+
+        if (!dateVal) { errEl.textContent = t('errDate'); errEl.classList.remove('hidden'); return; }
+        if (!eventVal) { errEl.textContent = t('errSiteEvent'); errEl.classList.remove('hidden'); return; }
+        if (!purposeVal) { errEl.textContent = t('errSitePurpose'); errEl.classList.remove('hidden'); return; }
+
+        var updated = {
+          date: dateVal,
+          event: eventVal,
+          purpose: purposeVal,
+          remarks: remarksVal
+        };
+
+        var id = state.editingSiteLogId;
+        state.editingSiteLogId = null;
+        document.getElementById('editSiteLogModal').classList.add('hidden');
+
+        for (var i = 0; i < state.siteLogs.length; i++) {
+          if (state.siteLogs[i].id === id) {
+            state.siteLogs[i] = Object.assign({}, state.siteLogs[i], updated);
+            break;
+          }
+        }
+        saveLocalSiteLogs();
+        renderSiteLogView();
+
+        if (fb.ready && fb.db && fb.user && id.indexOf('local_site_') !== 0) {
+          fb.db.collection('siteLogs').doc(id).update(updated).then(function () {
+            showToast(t('toastSiteUpdated'));
+          }).catch(function (err) {
+            console.error('Firestore siteLogs update error:', err);
+            showToast(t('toastSiteUpdated'));
+          });
+        } else {
+          showToast(t('toastSiteUpdated'));
+        }
+      }
+
+      function openDeleteSiteLogModal(id) {
+        var item = null;
+        for (var i = 0; i < state.siteLogs.length; i++) {
+          if (state.siteLogs[i].id === id) { item = state.siteLogs[i]; break; }
+        }
+        if (!item) return;
+        state.deletingSiteLogId = id;
+        document.getElementById('delSiteModalDesc').textContent = t('delSiteDesc')(
+          item.event || '',
+          formatDisplayDate(item.date)
+        );
+        document.getElementById('deleteSiteLogModal').classList.remove('hidden');
+      }
+
+      function confirmDeleteSiteLog() {
+        if (!state.deletingSiteLogId) return;
+        var id = state.deletingSiteLogId;
+        state.deletingSiteLogId = null;
+        document.getElementById('deleteSiteLogModal').classList.add('hidden');
+
+        state.siteLogs = state.siteLogs.filter(function (x) { return x.id !== id; });
+        saveLocalSiteLogs();
+        renderSiteLogView();
+
+        if (fb.ready && fb.db && fb.user && id.indexOf('local_site_') !== 0) {
+          fb.db.collection('siteLogs').doc(id).delete().then(function () {
+            showToast(t('toastSiteDeleted'));
+          }).catch(function (err) {
+            console.error('Firestore siteLogs delete error:', err);
+            showToast(t('toastSiteDeleted'));
+          });
+        } else {
+          showToast(t('toastSiteDeleted'));
+        }
+      }
+
+      // ==================== SYNCHRONOUS EVENT DELEGATION ====================
+      function bindEvents() {
+        // Global Click Delegation for all data-* buttons
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+
+          var navBtn = target.closest('[data-nav]');
+          if (navBtn) {
+            switchView(navBtn.getAttribute('data-nav'));
+            return;
+          }
+
+          var langBtn = target.closest('[data-lang]');
+          if (langBtn) {
+            state.lang = langBtn.getAttribute('data-lang');
+            applyLanguage();
+            return;
+          }
+
+          var catBtn = target.closest('[data-cat]');
+          if (catBtn) {
+            state.formCategory = catBtn.getAttribute('data-cat');
+            renderAddView();
+            return;
+          }
+
+          var payerBtn = target.closest('[data-payer]');
+          if (payerBtn) {
+            state.formPaidBy = payerBtn.getAttribute('data-payer');
+            renderAddView();
+            return;
+          }
+
+          var chipBtn = target.closest('[data-quick-remark]');
+          if (chipBtn) {
+            var inp = document.getElementById('expenseRemark');
+            var val = chipBtn.getAttribute('data-quick-remark');
+            inp.value = inp.value.trim() ? inp.value.trim() + ', ' + val : val;
+            return;
+          }
+
+          var periodBtn = target.closest('[data-period]');
+          if (periodBtn) {
+            state.summaryPeriod = periodBtn.getAttribute('data-period');
+            renderSummaryView();
+            return;
+          }
+
+          var scopeBtn = target.closest('[data-export-scope]');
+          if (scopeBtn) {
+            state.exportScope = scopeBtn.getAttribute('data-export-scope');
+            state.exportPeriodKey = '';
+            renderExportPanel();
+            return;
+          }
+
+          var groupBtn = target.closest('[data-group]');
+          if (groupBtn) {
+            state.ledgerGroup = groupBtn.getAttribute('data-group');
+            renderLedgerView();
+            return;
+          }
+
+          var editBtn = target.closest('[data-edit-id]');
+          if (editBtn) {
+            openEditModal(editBtn.getAttribute('data-edit-id'));
+            return;
+          }
+
+          var delBtn = target.closest('[data-delete-id]');
+          if (delBtn) {
+            openDeleteModal(delBtn.getAttribute('data-delete-id'));
+            return;
+          }
+
+          var siteChipBtn = target.closest('[data-sitelog-chip]');
+          if (siteChipBtn) {
+            var evInp = document.getElementById('siteLogEvent');
+            var cVal = siteChipBtn.getAttribute('data-sitelog-chip');
+            evInp.value = evInp.value.trim() ? evInp.value.trim() + ' - ' + cVal : cVal;
+            return;
+          }
+
+          var editSiteBtn = target.closest('[data-edit-sitelog-id]');
+          if (editSiteBtn) {
+            openEditSiteLogModal(editSiteBtn.getAttribute('data-edit-sitelog-id'));
+            return;
+          }
+
+          var delSiteBtn = target.closest('[data-delete-sitelog-id]');
+          if (delSiteBtn) {
+            openDeleteSiteLogModal(delSiteBtn.getAttribute('data-delete-sitelog-id'));
+            return;
+          }
+        });
+
+        // Hero Sync Diagnostic Modal
+        document.getElementById('syncStatusBtn').addEventListener('click', function () {
+          document.getElementById('diagModal').classList.remove('hidden');
+        });
+        document.getElementById('closeDiagBtn').addEventListener('click', function () {
+          document.getElementById('diagModal').classList.add('hidden');
+        });
+        document.getElementById('okDiagBtn').addEventListener('click', function () {
+          document.getElementById('diagModal').classList.add('hidden');
+        });
+        document.getElementById('retrySyncBtn').addEventListener('click', function () {
+          document.getElementById('diagModal').classList.add('hidden');
+          initFirebase();
+        });
+
+        // Hero 3D Photo Upload & Reset
+        document.getElementById('uploadHeroBtn').addEventListener('click', function () {
+          document.getElementById('heroPhotoInput').click();
+        });
+        document.getElementById('heroPhotoInput').addEventListener('change', handleHeroPhotoSelect);
+        document.getElementById('resetHeroBtn').addEventListener('click', handleHeroPhotoReset);
+
+        // Add Expense Form Controls
+        document.getElementById('expenseAmount').addEventListener('input', function (e) {
+          document.getElementById('amountPreview').textContent = formatINR(parseAmountInput(e.target.value));
+        });
+        document.getElementById('btnDateToday').addEventListener('click', function () {
+          document.getElementById('expenseDate').value = getOffsetDateISO(0);
+        });
+        document.getElementById('btnDateYesterday').addEventListener('click', function () {
+          document.getElementById('expenseDate').value = getOffsetDateISO(-1);
+        });
+        document.getElementById('expenseForm').addEventListener('submit', handleAddSubmit);
+
+        // Phase 2 Excel Export Controls
+        document.getElementById('exportPeriodSelect').addEventListener('change', function (e) {
+          state.exportPeriodKey = e.target.value;
+          renderExportPanel();
+        });
+        document.getElementById('downloadExcelBtn').addEventListener('click', handleExcelExport);
+        document.getElementById('ledgerExportShortcutBtn').addEventListener('click', function () {
+          switchView('summary');
+          setTimeout(function () {
+            var panel = document.getElementById('excelExportPanel');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        });
+
+        // Ledger Search, Sort & Filters
+        document.getElementById('ledgerSearch').addEventListener('input', function (e) {
+          state.ledgerSearch = e.target.value;
+          renderLedgerView();
+        });
+        document.getElementById('ledgerSort').addEventListener('change', function (e) {
+          state.ledgerSort = e.target.value;
+          renderLedgerView();
+        });
+        document.getElementById('ledgerFilterCat').addEventListener('change', function (e) {
+          state.ledgerFilterCat = e.target.value;
+          renderLedgerView();
+        });
+        document.getElementById('ledgerFilterPaid').addEventListener('change', function (e) {
+          state.ledgerFilterPaid = e.target.value;
+          renderLedgerView();
+        });
+        document.getElementById('clearFiltersBtn').addEventListener('click', function () {
+          state.ledgerFilterCat = 'all';
+          state.ledgerFilterPaid = 'all';
+          state.ledgerSearch = '';
+          document.getElementById('ledgerSearch').value = '';
+          document.getElementById('ledgerFilterCat').value = 'all';
+          document.getElementById('ledgerFilterPaid').value = 'all';
+          renderLedgerView();
+        });
+
+        // Edit & Delete Modals
+        document.getElementById('closeEditModalBtn').addEventListener('click', function () {
+          document.getElementById('editModal').classList.add('hidden');
+        });
+        document.getElementById('cancelEditModalBtn').addEventListener('click', function () {
+          document.getElementById('editModal').classList.add('hidden');
+        });
+        document.getElementById('editForm').addEventListener('submit', handleEditSubmit);
+        document.getElementById('cancelDelBtn').addEventListener('click', function () {
+          document.getElementById('deleteModal').classList.add('hidden');
+        });
+        document.getElementById('confirmDelBtn').addEventListener('click', confirmDelete);
+
+        // Site Log Form, Search, Sort & Modals
+        document.getElementById('siteLogDate').addEventListener('change', updateSiteLogMonthPreview);
+        document.getElementById('btnSiteLogToday').addEventListener('click', function () {
+          document.getElementById('siteLogDate').value = getOffsetDateISO(0);
+          updateSiteLogMonthPreview();
+        });
+        document.getElementById('btnSiteLogYesterday').addEventListener('click', function () {
+          document.getElementById('siteLogDate').value = getOffsetDateISO(-1);
+          updateSiteLogMonthPreview();
+        });
+        document.getElementById('siteLogForm').addEventListener('submit', handleSiteLogSubmit);
+        document.getElementById('siteLogSearch').addEventListener('input', function (e) {
+          state.siteLogSearch = e.target.value;
+          renderSiteLogView();
+        });
+        document.getElementById('siteLogSort').addEventListener('change', function (e) {
+          state.siteLogSort = e.target.value;
+          renderSiteLogView();
+        });
+        document.getElementById('closeEditSiteLogBtn').addEventListener('click', function () {
+          document.getElementById('editSiteLogModal').classList.add('hidden');
+        });
+        document.getElementById('cancelEditSiteLogBtn').addEventListener('click', function () {
+          document.getElementById('editSiteLogModal').classList.add('hidden');
+        });
+        document.getElementById('editSiteLogForm').addEventListener('submit', handleEditSiteLogSubmit);
+        document.getElementById('cancelDelSiteBtn').addEventListener('click', function () {
+          document.getElementById('deleteSiteLogModal').classList.add('hidden');
+        });
+        document.getElementById('confirmDelSiteBtn').addEventListener('click', confirmDeleteSiteLog);
+      }
+
+      // ==================== ISOLATED FIREBASE COMPAT INIT ====================
+      function initFirebase() {
+        setSyncStatus('connecting', 'Connecting to home-renovation-tracker-29a9a...');
+
+        try {
+          if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) {
+            setSyncStatus('offline', 'Firebase SDK not loaded (offline or blocked). Local storage active.');
+            return;
+          }
+
+          if (fb.unsubExpenses) { fb.unsubExpenses(); fb.unsubExpenses = null; }
+          if (fb.unsubPhoto) { fb.unsubPhoto(); fb.unsubPhoto = null; }
+          if (fb.unsubSiteLogs) { fb.unsubSiteLogs(); fb.unsubSiteLogs = null; }
+
+          var app = window.firebase.apps && window.firebase.apps.length
+            ? window.firebase.app()
+            : window.firebase.initializeApp(FIREBASE_CONFIG);
+
+          fb.auth = window.firebase.auth(app);
+          fb.db = window.firebase.firestore(app);
+
+          fb.auth.signInAnonymously().then(function (cred) {
+            fb.user = cred.user;
+            fb.ready = true;
+
+            // Subscribe to real-time expenses collection (client-side sort, no index needed)
+            fb.unsubExpenses = fb.db.collection('expenses').onSnapshot(
+              function (snapshot) {
+                var list = [];
+                snapshot.forEach(function (doc) {
+                  var data = doc.data() || {};
+                  list.push({
+                    id: doc.id,
+                    date: data.date || getOffsetDateISO(0),
+                    amount: Number(data.amount) || 0,
+                    category: normCategory(data.category),
+                    paidBy: normPayer(data.paidBy),
+                    remark: data.remark || '',
+                    createdAtMs: Number(data.createdAtMs) || 0
+                  });
+                });
+                state.expenses = list;
+                saveLocalExpenses();
+                setSyncStatus('live', 'Connected to home-renovation-tracker-29a9a (UID: ' + (fb.user ? fb.user.uid.slice(0, 8) : 'ok') + ')');
+
+                if (state.view === 'add') renderAddView();
+                if (state.view === 'summary') renderSummaryView();
+                if (state.view === 'ledger') renderLedgerView();
+              },
+              function (err) {
+                console.error('Firestore expenses listener error:', err);
+                fb.ready = false;
+                setSyncStatus('offline', 'Firestore error: ' + (err.code || err.message || 'permission-denied'));
+              }
+            );
+
+            // Subscribe to shared 3D house photo
+            fb.unsubPhoto = fb.db.collection('settings').doc('housePhoto').onSnapshot(
+              function (docSnap) {
+                if (docSnap.exists) {
+                  var d = docSnap.data() || {};
+                  state.heroPhotoDataUrl = d.dataUrl || null;
+                  saveLocalPhoto(state.heroPhotoDataUrl);
+                  renderHeroMedia();
+                }
+              },
+              function (err) {
+                console.error('Firestore photo listener error:', err);
+              }
+            );
+
+            // Subscribe to independent Site Log collection
+            fb.unsubSiteLogs = fb.db.collection('siteLogs').onSnapshot(
+              function (snapshot) {
+                var logs = [];
+                snapshot.forEach(function (doc) {
+                  var d = doc.data() || {};
+                  logs.push({
+                    id: doc.id,
+                    date: d.date || getOffsetDateISO(0),
+                    event: d.event || '',
+                    purpose: d.purpose || '',
+                    remarks: d.remarks || '',
+                    createdAt: Number(d.createdAt) || 0
+                  });
+                });
+                state.siteLogs = logs;
+                saveLocalSiteLogs();
+                if (state.view === 'sitelog') renderSiteLogView();
+              },
+              function (err) {
+                console.error('Firestore siteLogs listener error:', err);
+              }
+            );
+          }).catch(function (authErr) {
+            console.error('Firebase Anonymous Auth error:', authErr);
+            fb.ready = false;
+            setSyncStatus('offline', 'Auth error: ' + (authErr.code || authErr.message || 'auth-failed'));
+          });
+        } catch (err) {
+          console.error('Firebase init exception:', err);
+          fb.ready = false;
+          setSyncStatus('offline', 'Init error: ' + (err.message || String(err)));
+        }
+      }
+
+      // ==================== BOOTSTRAP (SYNCHRONOUS FIRST) ====================
+      function bootstrap() {
+        loadLocalCache();
+        document.getElementById('expenseDate').value = getOffsetDateISO(0);
+        document.getElementById('siteLogDate').value = getOffsetDateISO(0);
+        bindEvents();
+        applyLanguage();
+        switchView('home');
+        initFirebase();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
