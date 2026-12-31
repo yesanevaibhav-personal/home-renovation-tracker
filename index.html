@@ -341,32 +341,6 @@
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
             <span id="syncStatusText">Connecting...</span>
           </button>
-
-          <!-- Hidden File Input for 3D Photo -->
-          <input type="file" id="heroPhotoInput" accept="image/*" class="hidden" />
-
-          <!-- Top-Right Upload & Reset Controls -->
-          <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
-            <button
-              id="uploadHeroBtn"
-              type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teak/80 hover:bg-teak backdrop-blur-md text-white border border-white/20 shadow-md text-xs font-bold transition active:scale-95 cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span id="uploadHeroBtnText">Upload 3D Photo</span>
-            </button>
-            <button
-              id="resetHeroBtn"
-              type="button"
-              aria-label="Reset photo"
-              class="hidden w-7 h-7 rounded-full bg-teak/80 hover:bg-red-600 backdrop-blur-md text-white border border-white/20 shadow-md text-sm font-bold flex items-center justify-center transition active:scale-95 cursor-pointer"
-            >
-              ×
-            </button>
-          </div>
         </div>
       </div>
 
@@ -1196,10 +1170,7 @@
           mobAdd: 'नोंद',
           mobSummary: 'सारांश',
           mobLedger: 'खाते',
-          mobSiteLog: 'साइट',
-          uploadHeroPhoto: '३D फोटो अपलोड करा',
-          toastPhotoSaved: '३D घराचा फोटो अपडेट झाला!',
-          toastPhotoReset: 'मूळ चित्र पुन्हा लावले',
+          mobSiteLog: 'नोंदी',
           homeHeading: 'घर नूतनीकरण खर्च ट्रॅकर',
           homeSubtitle: 'दैनंदिन नूतनीकरण खर्च मोबाईलवरून एकत्र नोंदवा, वर्गवारीनुसार विश्लेषण पहा आणि कधीही एक्सेल रिपोर्ट डाउनलोड करा.',
           pill1: 'लाइव्ह सिंक',
@@ -1632,7 +1603,6 @@
         }
 
         // Home
-        document.getElementById('uploadHeroBtnText').textContent = t('uploadHeroPhoto');
         document.getElementById('homeHeading').textContent = t('homeHeading');
         document.getElementById('homeSubtitle').textContent = t('homeSubtitle');
         document.getElementById('pill1').textContent = t('pill1');
@@ -1839,18 +1809,18 @@
         e.target.value = '';
       }
 
-      function handleHeroPhotoReset() {
-        state.heroPhotoDataUrl = null;
-        saveLocalPhoto(null);
-        renderHeroMedia();
-        showToast(t('toastPhotoReset'));
-        if (fb.ready && fb.db && fb.user) {
-          fb.db.collection('settings').doc('housePhoto').set({
-            dataUrl: null,
-            updatedAt: Date.now()
-          }).catch(function (err) {
-            console.error('Photo cloud reset error:', err);
-          });
+      // ==================== HERO 3D PHOTO (LOCKED / READ-ONLY) ====================
+      function renderHeroMedia() {
+        var img = document.getElementById('heroUploadedImg');
+        var svg = document.getElementById('heroArchSvg');
+        if (state.heroPhotoDataUrl) {
+          img.src = state.heroPhotoDataUrl;
+          img.classList.remove('hidden');
+          svg.classList.add('hidden');
+        } else {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          svg.classList.remove('hidden');
         }
       }
 
@@ -2983,13 +2953,6 @@
           initFirebase();
         });
 
-        // Hero 3D Photo Upload & Reset
-        document.getElementById('uploadHeroBtn').addEventListener('click', function () {
-          document.getElementById('heroPhotoInput').click();
-        });
-        document.getElementById('heroPhotoInput').addEventListener('change', handleHeroPhotoSelect);
-        document.getElementById('resetHeroBtn').addEventListener('click', handleHeroPhotoReset);
-
         // Add Expense Form Controls
         document.getElementById('expenseAmount').addEventListener('input', function (e) {
           document.getElementById('amountPreview').textContent = formatINR(parseAmountInput(e.target.value));
@@ -3143,13 +3106,13 @@
                 setSyncStatus('offline', 'Firestore error: ' + (err.code || err.message || 'permission-denied'));
               }
             );
-
-            // Subscribe to shared 3D house photo
+            // Subscribe to shared 3D house photo (read-only)
             fb.unsubPhoto = fb.db.collection('settings').doc('housePhoto').onSnapshot(
               function (docSnap) {
                 if (docSnap.exists) {
                   var d = docSnap.data() || {};
-                  state.heroPhotoDataUrl = d.dataUrl || null;
+                  var photoSrc = d.dataUrl || d.image || d.photo || d.photoData || d.imageUrl || d.url || d.base64 || d.src || null;
+                  state.heroPhotoDataUrl = photoSrc;
                   saveLocalPhoto(state.heroPhotoDataUrl);
                   renderHeroMedia();
                 }
